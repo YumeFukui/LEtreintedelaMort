@@ -2,10 +2,10 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>Lacroix Despheres — Объятие смерти</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@400;600&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Infant:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap');
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -14,37 +14,40 @@
     --bg-color: #0a0a0f;
     --text-color: #c9c9d4;
     --accent-color: #b49664;
-    --frame-bg: rgba(10,10,15,0.7);
-    --font-size: 1.15em;
+    --frame-bg: rgba(10,10,15,0.75);
+    --font-size: 1.2rem;
+    --font-body: 'Cormorant Infant', 'EB Garamond', Georgia, serif;
+    --font-heading: 'Playfair Display', 'Cinzel Decorative', Georgia, serif;
   }
 
   body {
     min-height: 100vh;
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--font-body);
     background: var(--bg-color);
     color: var(--text-color);
     position: relative;
     transition: background 0.5s ease, color 0.5s ease;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
   }
 
   /* 🌌 Фон */
   body::before {
     content: ''; position: fixed; inset: 0;
     background:
-      radial-gradient(ellipse at 50% 10%, rgba(180,150,100,0.1), transparent 50%),
-      radial-gradient(ellipse at 20% 80%, rgba(20,30,60,0.3), transparent 60%);
+      radial-gradient(ellipse at 50% 10%, rgba(180,150,100,0.12), transparent 55%),
+      radial-gradient(ellipse at 20% 80%, rgba(20,30,60,0.35), transparent 65%);
     animation: fog 20s ease-in-out infinite alternate;
     pointer-events: none; z-index: 0;
   }
   @keyframes fog {
     0% { transform: scale(1); opacity: 0.8; }
-    100% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1.08); opacity: 1; }
   }
 
   body::after {
     content: ''; position: fixed; inset: 0;
-    box-shadow: inset 0 0 200px 60px rgba(0,0,0,0.95);
+    box-shadow: inset 0 0 180px 50px rgba(0,0,0,0.95);
     pointer-events: none; z-index: 1;
   }
 
@@ -52,7 +55,7 @@
   .page {
     display: none;
     position: relative; z-index: 2;
-    max-width: var(--text-width); 
+    max-width: var(--text-width);
     margin: 0 auto;
     padding: 60px 25px 120px;
     transition: max-width 0.4s ease;
@@ -64,148 +67,507 @@
   .frame {
     position: relative;
     padding: 60px 50px;
-    border: 1px solid rgba(180,150,100,0.2);
+    border: 1px solid rgba(180,150,100,0.22);
     background: var(--frame-bg);
-    backdrop-filter: blur(4px);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     border-radius: 4px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.65);
   }
 
-  .corner { position: absolute; width: 40px; height: 40px; border: 1px solid var(--accent-color); opacity: 0.5; }
+  .corner { position: absolute; width: 36px; height: 36px; border: 1px solid var(--accent-color); opacity: 0.55; pointer-events: none; }
   .corner.tl { top: -1px; left: -1px; border-right: none; border-bottom: none; }
   .corner.tr { top: -1px; right: -1px; border-left: none; border-bottom: none; }
   .corner.bl { bottom: -1px; left: -1px; border-right: none; border-top: none; }
   .corner.br { bottom: -1px; right: -1px; border-left: none; border-top: none; }
 
-  .chapter-num { text-align: center; font-family: 'Cinzel', serif; font-size: 0.85em; letter-spacing: 6px; color: var(--accent-color); text-transform: uppercase; margin-bottom: 15px; }
-  h1 { font-family: 'Cinzel', serif; font-size: clamp(1.8em, 4.5vw, 2.5em); text-align: center; color: #e8dcc0; letter-spacing: 3px; margin-bottom: 15px; text-shadow: 0 0 30px rgba(180,150,100,0.3); }
-  .subtitle { text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.2em; color: #8a8a99; margin-bottom: 30px; letter-spacing: 2px; }
-  
-  .ornament { display: flex; align-items: center; justify-content: center; gap: 15px; margin: 30px 0 40px; color: var(--accent-color); font-size: 0.9em; opacity: 0.7; }
+  .chapter-num {
+    text-align: center;
+    font-family: var(--font-heading);
+    font-size: 0.9em;
+    letter-spacing: 5px;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.85em, 4.5vw, 2.6em);
+    font-weight: 700;
+    text-align: center;
+    color: #e8dcc0;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 30px rgba(180,150,100,0.3);
+    line-height: 1.25;
+  }
+
+  .subtitle {
+    text-align: center;
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 1.25em;
+    color: #9a9aa8;
+    margin-bottom: 25px;
+    letter-spacing: 1.5px;
+  }
+
+  .ornament {
+    display: flex; align-items: center; justify-content: center;
+    gap: 15px; margin: 28px 0 35px;
+    color: var(--accent-color); font-size: 0.9em; opacity: 0.7;
+  }
   .ornament::before, .ornament::after { content: ''; flex: 1; height: 1px; background: var(--accent-color); opacity: 0.3; }
 
   /* Текст */
   .chapter-text {
-    font-size: var(--font-size); line-height: 2;
-    text-align: justify; text-indent: 2em;
-    transition: font-size 0.3s ease;
+    font-family: var(--font-body);
+    font-size: var(--font-size);
+    line-height: 1.95;
+    text-align: justify;
+    text-indent: 2em;
+    transition: font-size 0.25s ease;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
-  .chapter-text p { margin-bottom: 1.2em; }
+  .chapter-text p { margin-bottom: 1.25em; }
   .chapter-text > p:first-of-type::first-letter {
-    font-family: 'Cinzel', serif; font-size: 3.8em; float: left;
-    line-height: 0.8; padding: 5px 12px 0 0;
-    color: var(--accent-color); text-shadow: 0 0 20px rgba(180,150,100,0.5);
+    font-family: var(--font-heading);
+    font-size: 3.6em;
+    float: left;
+    line-height: 0.82;
+    padding: 4px 12px 0 0;
+    color: var(--accent-color);
+    text-shadow: 0 0 20px rgba(180,150,100,0.5);
   }
 
-  /* 🎨 ЦВЕТА ПЕРСОНАЖЕЙ (только для реплик) */
-  .nathaniel { color: #f4e8a0; font-weight: 500; text-shadow: 0 0 10px rgba(244,232,160,0.2); }
-  .graf { color: #d9363e; font-weight: 600; text-shadow: 0 0 10px rgba(155,34,38,0.4); }
-  .wolfgang { color: #d97a38; font-weight: 500; text-shadow: 0 0 8px rgba(217,122,56,0.3); }
-  .diana { color: #a8c0d8; font-weight: 500; text-shadow: 0 0 8px rgba(168,192,216,0.3); }
-  .vanda { color: #9d4edd; font-weight: 500; text-shadow: 0 0 8px rgba(157,78,221,0.3); }
-  .carolina { color: #74c69d; font-weight: 500; text-shadow: 0 0 8px rgba(116,198,157,0.3); }
-  .colt { color: #2a9d8f; font-weight: 500; text-shadow: 0 0 8px rgba(42,157,143,0.3); }
-  .guest { color: #f5c542; font-weight: 500; text-shadow: 0 0 8px rgba(245,197,66,0.3); }
-  .arietti { color: #a0a0b0; font-style: italic; text-shadow: 0 0 8px rgba(160,160,176,0.3); }
-  .samantha { color: #d89ac7; font-weight: 500; text-shadow: 0 0 8px rgba(216,154,199,0.3); }
-  .creature { color: #8b0000; font-weight: 600; font-style: italic; text-shadow: 0 0 10px rgba(139,0,0,0.5); }
-  .arthur { color: #788896; font-weight: 600; text-shadow: 0 0 8px rgba(120,136,150,0.3); }
-  .will { color: #73c2fb; font-weight: 500; text-shadow: 0 0 8px rgba(115,194,251,0.3); }
+  .scene-divider {
+    text-align: center;
+    text-indent: 0;
+    color: var(--accent-color);
+    letter-spacing: 6px;
+    opacity: 0.6;
+    margin: 1.8em 0;
+  }
+
+  /* 🎨 ЦВЕТА ПЕРСОНАЖЕЙ */
+  .nathaniel, .graf, .wolfgang, .diana, .vanda, .carolina, .colt, .guest, .arietti, .samantha, .creature, .arthur, .will {
+    transition: color 0.35s ease, text-shadow 0.35s ease;
+  }
+  .nathaniel { color: #f4e8a0; font-weight: 600; text-shadow: 0 0 10px rgba(244,232,160,0.2); }
+  .graf { color: #e04850; font-weight: 600; text-shadow: 0 0 10px rgba(155,34,38,0.4); }
+  .wolfgang { color: #e38644; font-weight: 600; text-shadow: 0 0 8px rgba(217,122,56,0.3); }
+  .diana { color: #a8c0d8; font-weight: 600; text-shadow: 0 0 8px rgba(168,192,216,0.3); }
+  .vanda { color: #b565f2; font-weight: 600; text-shadow: 0 0 8px rgba(157,78,221,0.3); }
+  .carolina { color: #74c69d; font-weight: 600; text-shadow: 0 0 8px rgba(116,198,157,0.3); }
+  .colt { color: #36b5a5; font-weight: 600; text-shadow: 0 0 8px rgba(42,157,143,0.3); }
+  .guest { color: #f5c542; font-weight: 600; text-shadow: 0 0 8px rgba(245,197,66,0.3); }
+  .arietti { color: #b0b0c2; font-style: italic; text-shadow: 0 0 8px rgba(160,160,176,0.3); }
+  .samantha { color: #e09ed0; font-weight: 600; text-shadow: 0 0 8px rgba(216,154,199,0.3); }
+  .creature { color: #b81d1d; font-weight: 600; font-style: italic; text-shadow: 0 0 10px rgba(139,0,0,0.5); }
+  .arthur { color: #8c9eab; font-weight: 600; text-shadow: 0 0 8px rgba(120,136,150,0.3); }
+  .will { color: #73c2fb; font-weight: 600; text-shadow: 0 0 8px rgba(115,194,251,0.3); }
+
+  /* 🚫 РЕЖИМ БЕЗ ЦВЕТНЫХ ДИАЛОГОВ */
+  body.no-dialogue-colors .nathaniel,
+  body.no-dialogue-colors .graf,
+  body.no-dialogue-colors .wolfgang,
+  body.no-dialogue-colors .diana,
+  body.no-dialogue-colors .vanda,
+  body.no-dialogue-colors .carolina,
+  body.no-dialogue-colors .colt,
+  body.no-dialogue-colors .guest,
+  body.no-dialogue-colors .arietti,
+  body.no-dialogue-colors .samantha,
+  body.no-dialogue-colors .creature,
+  body.no-dialogue-colors .arthur,
+  body.no-dialogue-colors .will {
+    color: inherit !important;
+    text-shadow: none !important;
+    font-weight: 500;
+  }
 
   /* Блоки */
-  .confession { color: #a0a0b0; font-style: italic; background: rgba(0,0,0,0.3); padding: 20px 25px; border-left: 2px solid #788896; margin: 20px 0; text-indent: 0; }
-  .prayer { color: #e8dcc0; font-style: italic; text-align: center; text-indent: 0; font-size: 1.15em; text-shadow: 0 0 15px rgba(245,197,66,0.5); margin: 25px 0; padding: 0 20px; }
-  .lyrics { font-style: italic; color: #d4b878; margin: 20px 0; line-height: 1.8; text-indent: 0; padding-left: 2em; border-left: 1px solid rgba(180,150,100,0.3); }
+  .confession {
+    color: #b4b4c4; font-style: italic;
+    background: rgba(0,0,0,0.35);
+    padding: 20px 25px;
+    border-left: 2px solid #788896;
+    margin: 22px 0;
+    text-indent: 0;
+  }
+  .confession p { text-indent: 1.5em; }
+  .confession p:first-child { text-indent: 0; }
 
-  .dedication { margin-top: 50px; text-align: center; font-style: italic; color: #9a8a70; font-size: 1.05em; line-height: 1.8; padding: 20px; border-top: 1px dashed rgba(180,150,100,0.2); border-bottom: 1px dashed rgba(180,150,100,0.2); }
+  .prayer {
+    color: #e8dcc0; font-style: italic;
+    text-align: center; text-indent: 0;
+    font-size: 1.12em;
+    text-shadow: 0 0 15px rgba(245,197,66,0.45);
+    margin: 25px 0; padding: 0 15px;
+  }
+
+  .lyrics {
+    font-style: italic; color: #d4b878;
+    margin: 20px 0; line-height: 1.8;
+    text-indent: 0; padding-left: 1.5em;
+    border-left: 2px solid rgba(180,150,100,0.35);
+  }
+
+  .dedication {
+    margin-top: 45px; text-align: center; font-style: italic;
+    color: #a6967a; font-size: 1.05em; line-height: 1.8;
+    padding: 20px;
+    border-top: 1px dashed rgba(180,150,100,0.25);
+    border-bottom: 1px dashed rgba(180,150,100,0.25);
+  }
   .dedication strong { color: #d4b878; font-style: normal; font-weight: 600; }
-  .end-mark { text-align: center; font-family: 'Cinzel', serif; color: var(--accent-color); letter-spacing: 6px; margin-top: 40px; font-size: 0.9em; opacity: 0.8; }
+
+  .end-mark {
+    text-align: center;
+    font-family: var(--font-heading);
+    color: var(--accent-color);
+    letter-spacing: 4px;
+    margin-top: 35px;
+    font-size: 0.95em;
+    opacity: 0.85;
+  }
 
   /* 🩸 МЫСЛИ АВТОРА */
-  .author-note { margin-top: 60px; padding: 40px 35px; background: rgba(20, 5, 5, 0.5); border: 1px solid rgba(150, 20, 20, 0.3); border-left: 3px solid #9b2226; position: relative; box-shadow: inset 0 0 30px rgba(155,34,38,0.1); }
-  .author-note h2 { font-family: 'Cinzel', serif; font-size: 1.3em; letter-spacing: 3px; color: #e63946; text-align: center; margin-bottom: 25px; text-transform: uppercase; text-shadow: 0 0 15px rgba(230,57,70,0.4); }
-  .author-note p { font-family: 'Cormorant Garamond', serif; font-style: italic; color: #e05a5a; font-size: 1.1em; line-height: 1.8; text-indent: 2em; margin-bottom: 1em; text-shadow: 0 0 2px rgba(224,90,90,0.3); }
+  .author-note {
+    margin-top: 55px; padding: 38px 32px;
+    background: rgba(20, 5, 5, 0.55);
+    border: 1px solid rgba(150, 20, 20, 0.35);
+    border-left: 3px solid #9b2226;
+    position: relative;
+    box-shadow: inset 0 0 30px rgba(155,34,38,0.12);
+  }
+  .author-note h2 {
+    font-family: var(--font-heading);
+    font-size: 1.3em; letter-spacing: 2px;
+    color: #e63946; text-align: center;
+    margin-bottom: 22px; text-transform: uppercase;
+    text-shadow: 0 0 15px rgba(230,57,70,0.4);
+  }
+  .author-note p {
+    font-family: var(--font-body);
+    font-style: italic; color: #e26868;
+    font-size: 1.08em; line-height: 1.85;
+    text-indent: 2em; margin-bottom: 1em;
+    text-shadow: 0 0 2px rgba(224,90,90,0.25);
+  }
 
   /* Навигация */
-  .nav { display: flex; justify-content: space-between; margin-top: 50px; padding-top: 25px; border-top: 1px solid rgba(180,150,100,0.2); gap: 15px; }
-  .nav a { color: var(--accent-color); text-decoration: none; font-size: 1em; font-style: italic; padding: 8px 15px; border: 1px solid transparent; cursor: pointer; transition: 0.3s; }
+  .nav {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 45px; padding-top: 22px;
+    border-top: 1px solid rgba(180,150,100,0.22);
+    gap: 12px;
+  }
+  .nav a {
+    color: var(--accent-color); text-decoration: none;
+    font-size: 1.05em; font-style: italic;
+    padding: 8px 14px; border: 1px solid transparent;
+    cursor: pointer; transition: 0.3s;
+  }
   .nav a:hover { color: #e8dcc0; border-color: rgba(180,150,100,0.4); }
   .nav .center { flex: 1; text-align: center; }
 
   /* 🎵 Кнопки музыки */
-  .music-panel { display: flex; gap: 15px; margin: 20px 0; justify-content: center; }
-  .music-btn { width: 50px; height: 50px; border-radius: 50%; border: 1px solid var(--accent-color); background: rgba(10,10,15,0.85); color: var(--accent-color); font-size: 1.2em; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.3s; backdrop-filter: blur(5px); }
+  .music-panel { display: flex; gap: 15px; margin: 18px 0 25px; justify-content: center; flex-wrap: wrap; }
+  .music-btn {
+    width: 48px; height: 48px; border-radius: 50%;
+    border: 1px solid var(--accent-color);
+    background: rgba(10,10,15,0.85); color: var(--accent-color);
+    font-size: 1.2em; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: 0.3s; backdrop-filter: blur(5px);
+    flex-shrink: 0;
+  }
   .music-btn:hover { background: var(--accent-color); color: #0a0a0f; box-shadow: 0 0 20px rgba(180,150,100,0.5); }
   .music-btn.playing { animation: pulse 2s infinite; background: var(--accent-color); color: #0a0a0f; }
-  @keyframes pulse { 0%, 100% { box-shadow: 0 0 10px rgba(180,150,100,0.2); } 50% { box-shadow: 0 0 20px rgba(180,150,100,0.5); } }
+
+  /* Встроенные кнопки внутри текста (6 глава и Лейтмотив) */
+  .inline-track-bar {
+    display: flex; align-items: center; gap: 14px;
+    margin: 18px 0 12px; padding: 10px 16px;
+    background: rgba(180,150,100,0.08);
+    border: 1px solid rgba(180,150,100,0.28);
+    border-radius: 40px;
+    text-indent: 0;
+  }
+  .inline-track-bar .music-btn {
+    width: 40px; height: 40px; font-size: 1.05em;
+  }
+  .inline-track-info {
+    font-family: var(--font-body);
+    font-size: 0.95em;
+    color: #e8dcc0;
+    line-height: 1.3;
+  }
+  .inline-track-info span {
+    display: block;
+    font-size: 0.85em;
+    color: var(--accent-color);
+    font-style: italic;
+  }
+
+  /* Плейлист-секция в главе Лейтмотив */
+  .motif-entry {
+    margin: 28px 0;
+    padding: 22px 24px;
+    background: rgba(180,150,100,0.04);
+    border: 1px solid rgba(180,150,100,0.18);
+    border-radius: 6px;
+    text-indent: 0;
+  }
+  .motif-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed rgba(180,150,100,0.25);
+  }
+  .motif-header-text {
+    flex: 1;
+    font-family: var(--font-heading);
+    font-size: 1.05em;
+    color: #e8dcc0;
+    line-height: 1.35;
+  }
+  .motif-header-text .track-meta {
+    display: block;
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 0.95em;
+    color: var(--accent-color);
+    margin-top: 3px;
+  }
+  .motif-entry p {
+    text-indent: 1.8em;
+    margin-bottom: 0.9em;
+  }
+  .motif-entry p:last-child {
+    margin-bottom: 0;
+  }
+
+  .motif-subtrack {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(180,150,100,0.14);
+  }
+  .motif-subtrack-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .motif-subtrack-head .music-btn {
+    width: 38px; height: 38px; font-size: 1em;
+  }
+  .motif-subtrack-title {
+    font-family: var(--font-heading);
+    font-size: 0.98em;
+    color: var(--accent-color);
+  }
+
+  .motif-outro {
+    margin-top: 32px;
+    padding: 25px 28px;
+    border-top: 1px solid rgba(180,150,100,0.3);
+    background: rgba(0,0,0,0.22);
+    border-radius: 4px;
+  }
+  .motif-outro h3 {
+    font-family: var(--font-heading);
+    font-size: 1.15em;
+    color: #e8dcc0;
+    margin-bottom: 14px;
+    text-indent: 0;
+    letter-spacing: 1px;
+  }
+
+  @keyframes pulse { 0%, 100% { box-shadow: 0 0 10px rgba(180,150,100,0.25); } 50% { box-shadow: 0 0 22px rgba(180,150,100,0.65); } }
 
   /* 🎛️ ПАНЕЛЬ УПРАВЛЕНИЯ */
-  .reading-controls { position: fixed; left: 20px; top: 50%; transform: translateY(-50%); z-index: 10; display: none; flex-direction: column; gap: 12px; background: rgba(10,10,15,0.85); padding: 15px 10px; border-radius: 30px; border: 1px solid rgba(180,150,100,0.3); backdrop-filter: blur(5px); box-shadow: 0 5px 20px rgba(0,0,0,0.5); transition: 0.5s; }
+  .reading-controls {
+    position: fixed; left: 18px; top: 50%; transform: translateY(-50%);
+    z-index: 50; display: none; flex-direction: column; gap: 10px;
+    background: rgba(12,12,18,0.92); padding: 12px 9px;
+    border-radius: 32px; border: 1px solid rgba(180,150,100,0.35);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.65); transition: 0.4s;
+  }
   .reading-controls.active { display: flex; }
-  .control-btn { width: 45px; height: 45px; border-radius: 50%; border: 1px solid transparent; background: transparent; color: var(--accent-color); font-size: 1.2em; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; text-decoration: none; }
-  .control-btn:hover { background: rgba(180,150,100,0.2); color: #e8dcc0; transform: scale(1.1); }
+  .control-btn {
+    width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid transparent; background: transparent;
+    color: var(--accent-color); font-size: 1.05em; font-weight: 600;
+    font-family: var(--font-body);
+    cursor: pointer; transition: 0.25s;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; user-select: none;
+  }
+  .control-btn:hover { background: rgba(180,150,100,0.22); color: #e8dcc0; transform: scale(1.08); }
+  .control-btn.btn-active { background: rgba(180,150,100,0.25); border-color: var(--accent-color); color: #e8dcc0; }
 
   /* ☀️ СВЕТЛАЯ ТЕМА */
-  body.light-mode { --bg-color: #f4f1ea; --text-color: #2c2c2c; --accent-color: #7a5c3a; --frame-bg: rgba(255, 255, 255, 0.85); }
+  body.light-mode {
+    --bg-color: #f4f1ea;
+    --text-color: #2b2927;
+    --accent-color: #7a5c3a;
+    --frame-bg: rgba(255, 255, 255, 0.9);
+  }
   body.light-mode::before, body.light-mode::after { display: none; }
   body.light-mode h1, body.light-mode .chapter-text > p:first-of-type::first-letter { color: #4a3b2c; text-shadow: none; }
-  body.light-mode .nathaniel { color: #b8860b; text-shadow: none; }
+  body.light-mode .nathaniel { color: #9c6f06; text-shadow: none; }
   body.light-mode .graf { color: #8b0000; text-shadow: none; }
-  body.light-mode .wolfgang { color: #cc5500; text-shadow: none; }
-  body.light-mode .diana { color: #4a7090; text-shadow: none; }
+  body.light-mode .wolfgang { color: #b84b00; text-shadow: none; }
+  body.light-mode .diana { color: #3a6080; text-shadow: none; }
   body.light-mode .vanda { color: #6a1b9a; text-shadow: none; }
-  body.light-mode .carolina { color: #2e7d32; text-shadow: none; }
-  body.light-mode .colt { color: #00695c; text-shadow: none; }
-  body.light-mode .guest { color: #b8860b; text-shadow: none; }
-  body.light-mode .will { color: #0277bd; text-shadow: none; }
+  body.light-mode .carolina { color: #246b28; text-shadow: none; }
+  body.light-mode .colt { color: #006054; text-shadow: none; }
+  body.light-mode .guest { color: #9e7206; text-shadow: none; }
+  body.light-mode .will { color: #026aa7; text-shadow: none; }
   body.light-mode .samantha { color: #8e24aa; text-shadow: none; }
   body.light-mode .creature { color: #8b0000; text-shadow: none; }
-  body.light-mode .author-note { background: rgba(255,230,230,0.8); border-color: #8b0000; }
-  body.light-mode .author-note p { color: #8b0000; text-shadow: none; }
-  body.light-mode .author-note h2 { color: #8b0000; text-shadow: none; }
-  body.light-mode .reading-controls { background: rgba(255,255,255,0.9); border-color: #7a5c3a; }
-  body.light-mode .control-btn:hover { background: rgba(0,0,0,0.05); color: #4a3b2c; }
-  body.light-mode .lyrics { color: #8b6914; border-left-color: rgba(0,0,0,0.2); }
+  body.light-mode .arthur { color: #4a5a68; text-shadow: none; }
+  body.light-mode .arietti { color: #5c5c6e; text-shadow: none; }
+  body.light-mode .author-note { background: rgba(255,235,235,0.85); border-color: #8b0000; }
+  body.light-mode .author-note p, body.light-mode .author-note h2 { color: #7a1111; text-shadow: none; }
+  body.light-mode .reading-controls { background: rgba(255,255,255,0.95); border-color: #7a5c3a; box-shadow: 0 5px 20px rgba(0,0,0,0.18); }
+  body.light-mode .control-btn:hover { background: rgba(122,92,58,0.12); color: #4a3b2c; }
+  body.light-mode .lyrics { color: #78580e; border-left-color: rgba(122,92,58,0.4); }
   body.light-mode .prayer { color: #4a3b2c; text-shadow: none; }
+  body.light-mode .confession { background: rgba(0,0,0,0.05); color: #3c3c46; }
+  body.light-mode .inline-track-bar, body.light-mode .motif-entry, body.light-mode .motif-outro { background: rgba(122,92,58,0.06); }
+  body.light-mode .inline-track-info, body.light-mode .motif-header-text, body.light-mode .motif-outro h3, body.light-mode .ch-title { color: #2c251d; }
+  body.light-mode .intro-desc { background: rgba(122,92,58,0.05); }
 
-  /* 📱 Альбомный формат */
+  /* 📱 Альбомный формат (ПК/Планшет) */
   body.landscape-mode { --text-width: 100%; }
   body.landscape-mode .frame { padding: 40px 80px; }
   body.landscape-mode .chapter-text { column-count: 2; column-gap: 60px; text-align: justify; }
 
+  /* 📱 АДАПТИВ ПОД МОБИЛЬНЫЕ ЭКРАНЫ */
   @media (max-width: 768px) {
-    .page { padding: 20px 15px 100px; }
-    .frame { padding: 30px 20px; }
-    .chapter-text { text-align: left; font-size: 1.05em; }
-    .author-note { padding: 25px 20px; }
-    .nav { flex-direction: column; text-align: center; }
-    .lyrics { padding-left: 1em; }
-    .reading-controls { left: 50%; top: auto; bottom: 15px; transform: translateX(-50%); flex-direction: row; padding: 10px 20px; }
+    .page {
+      padding: 16px 10px 95px;
+    }
+    .frame {
+      padding: 28px 18px;
+      border-radius: 6px;
+    }
+    .corner { width: 22px; height: 22px; }
+    .chapter-num { font-size: 0.78em; letter-spacing: 3px; }
+    h1 { font-size: 1.65em; letter-spacing: 1.5px; }
+    .subtitle { font-size: 1.05em; margin-bottom: 18px; }
+    .ornament { margin: 20px 0 24px; }
+
+    .chapter-text {
+      text-align: left;
+      text-indent: 1.3em;
+      line-height: 1.78;
+      hyphens: none;
+    }
+    .chapter-text p { margin-bottom: 1em; }
+    .chapter-text > p:first-of-type::first-letter {
+      font-size: 3em;
+      padding: 2px 9px 0 0;
+    }
+
+    .confession { padding: 14px 16px; margin: 16px 0; }
+    .lyrics { padding-left: 1em; margin: 16px 0; font-size: 0.96em; }
+    .prayer { padding: 0 6px; font-size: 1.05em; }
+
+    .author-note { padding: 24px 16px; margin-top: 40px; }
+    .author-note h2 { font-size: 1.1em; letter-spacing: 1.5px; }
+    .author-note p { text-indent: 1.3em; font-size: 1.02em; line-height: 1.75; }
+
+    .nav { flex-direction: column; text-align: center; gap: 10px; margin-top: 35px; }
+    .nav a { width: 100%; border: 1px solid rgba(180,150,100,0.25); border-radius: 4px; padding: 10px; }
+
+    .reading-controls {
+      left: 50%; top: auto; bottom: 12px;
+      transform: translateX(-50%);
+      flex-direction: row;
+      padding: 6px 12px;
+      gap: 6px;
+      max-width: 94vw;
+      justify-content: center;
+    }
+    .control-btn {
+      width: 38px; height: 38px; font-size: 0.95em;
+    }
+
+    .motif-entry { padding: 16px 14px; }
+    .motif-header { gap: 10px; }
+    .motif-header-text { font-size: 0.98em; }
+    .inline-track-bar { padding: 8px 12px; gap: 10px; }
+    .inline-track-info { font-size: 0.9em; }
+    .motif-outro { padding: 18px 15px; }
+
+    .main-title h1 { font-size: 2.1em; letter-spacing: 3px; }
+    .intro-desc { padding: 16px; font-size: 1.05em; text-align: left; }
+    .chapter-item { padding: 15px; }
+    .chapter-item:hover { transform: none; }
+
+    .modal-box { padding: 28px 20px; margin: 0 15px; }
+    .modal-btn { display: block; width: 100%; margin: 8px 0; }
+
     body.landscape-mode .chapter-text { column-count: 1; }
   }
 
   /* Меню */
-  .main-title { text-align: center; margin-bottom: 40px; }
-  .main-title h1 { font-size: 3em; letter-spacing: 6px; }
+  .main-title { text-align: center; margin-bottom: 35px; }
+  .main-title h1 { font-size: 2.9em; letter-spacing: 5px; }
   .main-title p { font-style: italic; color: var(--accent-color); font-size: 1.2em; }
-  .intro-desc { text-align: justify; font-size: 1.15em; line-height: 1.8; margin-bottom: 40px; padding: 25px; border: 1px solid rgba(180,150,100,0.2); background: rgba(0,0,0,0.2); }
-  
-  .chapter-list { display: flex; flex-direction: column; gap: 15px; }
-  .chapter-item { display: flex; flex-direction: column; padding: 20px; background: rgba(180,150,100,0.05); border: 1px solid rgba(180,150,100,0.2); cursor: pointer; transition: 0.3s; text-decoration: none; }
-  .chapter-item:hover { background: rgba(180,150,100,0.15); border-color: var(--accent-color); transform: translateX(10px); }
-  .ch-num { font-family: 'Cinzel', serif; color: var(--accent-color); font-size: 0.9em; margin-bottom: 5px; }
-  .ch-title { font-size: 1.2em; color: #e8dcc0; }
-  .motif-item { background: rgba(180,150,100,0.1); border: 1px dashed var(--accent-color); margin-top: 15px; }
+  .intro-desc {
+    text-align: justify; font-size: 1.15em; line-height: 1.85;
+    margin-bottom: 35px; padding: 25px;
+    border: 1px solid rgba(180,150,100,0.22);
+    background: rgba(0,0,0,0.25);
+  }
+  .intro-desc p { margin-bottom: 1em; text-indent: 1.5em; }
+  .intro-desc p:last-child { margin-bottom: 0; }
+
+  .chapter-list { display: flex; flex-direction: column; gap: 14px; }
+  .chapter-item {
+    display: flex; flex-direction: column; padding: 18px 22px;
+    background: rgba(180,150,100,0.05);
+    border: 1px solid rgba(180,150,100,0.22);
+    cursor: pointer; transition: 0.3s; text-decoration: none;
+  }
+  .chapter-item:hover { background: rgba(180,150,100,0.15); border-color: var(--accent-color); transform: translateX(8px); }
+  .ch-num { font-family: var(--font-heading); color: var(--accent-color); font-size: 0.88em; letter-spacing: 2px; margin-bottom: 4px; }
+  .ch-title { font-size: 1.25em; color: #e8dcc0; font-weight: 600; }
+  .motif-item { background: rgba(180,150,100,0.1); border: 1px dashed var(--accent-color); margin-top: 12px; }
   .motif-item:hover { background: rgba(180,150,100,0.2); }
-  .motif-title { font-family: 'Cinzel', serif; color: var(--accent-color); font-size: 1.1em; }
+  .motif-title { font-family: var(--font-heading); color: var(--accent-color); font-size: 1.15em; font-weight: 700; }
 
   /* Модальное окно */
-  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; z-index: 100; }
-  .modal-overlay.active { display: flex; animation: fadeIn 0.4s ease; }
-  .modal-box { background: #12121a; padding: 50px; border: 1px solid var(--accent-color); text-align: center; max-width: 500px; border-radius: 8px; box-shadow: 0 10px 50px rgba(0,0,0,0.9); }
-  .modal-box h2 { font-family: 'Cinzel', serif; color: var(--accent-color); margin-bottom: 20px; font-size: 1.5em; }
-  .modal-box p { font-size: 1.1em; line-height: 1.6; margin-bottom: 30px; }
-  .modal-btn { background: transparent; border: 1px solid var(--accent-color); color: var(--accent-color); padding: 12px 25px; cursor: pointer; font-family: 'Cinzel', serif; margin: 0 10px; transition: 0.3s; border-radius: 4px; }
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    display: none; justify-content: center; align-items: center; z-index: 100;
+  }
+  .modal-overlay.active { display: flex; animation: appear 0.35s ease; }
+  .modal-box {
+    background: #12121a; padding: 45px;
+    border: 1px solid var(--accent-color); text-align: center;
+    max-width: 480px; border-radius: 8px;
+    box-shadow: 0 10px 50px rgba(0,0,0,0.9);
+  }
+  .modal-box h2 { font-family: var(--font-heading); color: var(--accent-color); margin-bottom: 18px; font-size: 1.45em; }
+  .modal-box p { font-size: 1.12em; line-height: 1.65; margin-bottom: 26px; }
+  .modal-btn {
+    background: transparent; border: 1px solid var(--accent-color);
+    color: var(--accent-color); padding: 11px 22px; cursor: pointer;
+    font-family: var(--font-heading); margin: 0 8px; transition: 0.3s; border-radius: 4px;
+  }
   .modal-btn:hover { background: var(--accent-color); color: #0a0a0f; }
 </style>
 </head>
@@ -222,15 +584,15 @@
   <audio id="audio-6-3" loop><source src="Tearsfor.mp4" type="audio/mp4"></audio>
   <audio id="audio-7" loop><source src="Aisles.mp4" type="audio/mp4"></audio>
   <audio id="audio-8" loop><source src="Mayonaka.mp4" type="audio/mp4"></audio>
-  <audio id="audio-motif" loop><source src="Gardenia.mp4" type="audio/mp4"></audio>
 
   <!-- 🎛️ ПАНЕЛЬ УПРАВЛЕНИЯ -->
   <div class="reading-controls" id="controls-panel">
-    <button class="control-btn" onclick="goToPage('menu')" title="Содержание">☰</button>
-    <button class="control-btn" onclick="changeFontSize(-1)" title="Уменьшить шрифт">A-</button>
-    <button class="control-btn" onclick="changeFontSize(1)" title="Увеличить шрифт">A+</button>
-    <button class="control-btn" onclick="toggleFormat()" title="Книга/Альбом">↔</button>
-    <button class="control-btn" onclick="toggleTheme()" title="День/Ночь">☀/🌙</button>
+    <button type="button" class="control-btn" onclick="goToPage('menu')" title="Содержание">☰</button>
+    <button type="button" class="control-btn" onclick="changeFontSize(-1)" title="Уменьшить шрифт">A-</button>
+    <button type="button" class="control-btn" onclick="changeFontSize(1)" title="Увеличить шрифт">A+</button>
+    <button type="button" class="control-btn btn-active" id="btn-colors" onclick="toggleDialogueColors()" title="Цвета диалогов Вкл/Выкл">🎨</button>
+    <button type="button" class="control-btn" onclick="toggleFormat()" title="Книга/Альбом">↔</button>
+    <button type="button" class="control-btn" onclick="toggleTheme()" title="День/Ночь">☀/🌙</button>
   </div>
 
   <!-- 📖 ГЛАВНОЕ МЕНЮ -->
@@ -271,7 +633,7 @@
       <p class="chapter-num">— Глава I —</p>
       <h1>Душа</h1>
       <div class="ornament">✦ ❦ ✦</div>
-      <div class="music-panel"><button class="music-btn" id="btn-1" onclick="toggleMusic('audio-1', 'btn-1')">♪</button></div>
+      <div class="music-panel"><button type="button" class="music-btn" id="btn-1" onclick="toggleMusic('audio-1', 'btn-1')">♪</button></div>
       <div class="chapter-text">
         <p>Я очнулся в пустоте.</p>
         <p>Вокруг не было ни звука, ни света, только абсолютная, давящая тишина, которая, казалось, имела собственный вес. Холод пронизывал меня, но не вызывал дрожи — он был неестественным, потусторонним, словно я провалился в ледяное лоно самой ночи. Зрение не подводило: я видел бесконечную черноту, но в ней не за что было зацепиться взглядом. Мои вопросы повисали в этой пустоте, не находя ответа: Где я? Как я здесь оказался? Последнее, что сохранила память, — это тяжелая усталость в костях и хлопок двери последнего автобуса, везущего меня домой. А теперь — лишь ничто.</p>
@@ -308,7 +670,7 @@
         <p><span class="graf">— И поверь, Натаниэль, для нас эта встреча — не случайность.</span></p>
       </div>
       <div class="ornament">✦ ❦ ✦</div>
-      <p style="text-align: center; font-family: 'Cinzel', serif; color: var(--accent-color); letter-spacing: 4px; font-size: 0.9em;">— Конец первой главы —</p>
+      <p class="end-mark">— Конец первой главы —</p>
       <div class="author-note">
         <h2>Мысли автора у камина</h2>
         <p>Готика для меня — это не архитектура и не мрак. Это состояние души, застывшее между мирами. В первой главе я хотел показать не просто пустоту, а ту самую кромёшную тьму, которая есть изначальное лоно бытия. Мы приходим из ничто и уходим в ничто, но самое страшное — застрять между этими состояниями. Память — вот что делает нас живыми. Лишив героя воспоминаний, я обнажил его суть: чистый страх, чистую душу, которая ищет опору.</p>
@@ -327,7 +689,7 @@
       <p class="chapter-num">— Глава II —</p>
       <h1>Встреча семьи</h1>
       <div class="ornament">✦ ❦ ✦</div>
-      <div class="music-panel"><button class="music-btn" id="btn-2" onclick="toggleMusic('audio-2', 'btn-2')">♪</button></div>
+      <div class="music-panel"><button type="button" class="music-btn" id="btn-2" onclick="toggleMusic('audio-2', 'btn-2')">♪</button></div>
       <div class="chapter-text">
         <p>Натаниэль блуждал по коридорам крепости уже, казалось, целую вечность. В его руке мерцал старый фонарь, отбрасывая танцующие тени на каменные своды, но свет его был слишком слаб, чтобы разогнать ту густую, вековую тьму, что гнездилась в каждом углу. Он то и дело останавливался, разглядывая причудливую резьбу на колоннах, высокие стрельчатые арки, уходящие ввысь, бесконечные лестницы, которые вели то вверх, то вниз, словно насмехаясь над чувством пространства.</p>
         <p><span class="nathaniel">— Это не крепость, — прошептал он, и голос его эхом разнесся по пустому залу. — Это бездна. У нее нет конца...</span></p>
@@ -389,6 +751,7 @@
         <p>Впереди ждала сама вечность.</p>
       </div>
       <div class="ornament">✦ ❦ ✦</div>
+      <p class="end-mark">— Конец второй главы —</p>
       <div class="author-note">
         <h2>Мысли автора в тени витража</h2>
         <p>Семья — это не кровь. Это выбор, который мы делаем в самой глубокой тьме. Во второй главе я хотел показать, что истинное родство рождается не из общих воспоминаний, а из общей ночи. Каждый из представленных существ — это не просто монстр или спутник. Это архетип души, который мы носим внутри себя, но боимся признать.</p>
@@ -411,12 +774,12 @@
       <h1>Тронутая картина</h1>
       <p class="subtitle">«День первый»</p>
       <div class="ornament">✦ ❦ ✦</div>
-      <div class="music-panel"><button class="music-btn" id="btn-3" onclick="toggleMusic('audio-3', 'btn-3')">♪</button></div>
+      <div class="music-panel"><button type="button" class="music-btn" id="btn-3" onclick="toggleMusic('audio-3', 'btn-3')">♪</button></div>
       <div class="chapter-text">
         <p>Ночь прошла в тягучих, тревожных снах, и утро встретило Натаниэля серым, рассеянным светом, что просачивался сквозь высокие витражи его комнаты. Он лежал в огромной кровати под балдахином, глядя в потолок, где танцевали причудливые тени, и мысли его вились вокруг одного и того же вопроса: что он здесь делает? Вчерашнее знакомство с семьей графа казалось странным сном, но холод камня под пальцами и запах старого воска в воздухе убеждали — это реальность. Кто они? И почему он, простой юноша, оказался среди этих существ, что пахли ночью и вечностью?</p>
         <p>Но размышления его прервал тихий, мелодичный звон, прокатившийся по коридорам. Где-то внизу, в главном зале, раздались голоса. Натаниэль приподнялся на локте, прислушиваясь. Голос графа, мягкий и вкрадчивый, говорил с кем-то незнакомым.</p>
         <p>Он накинул сюртук и бесшумно ступил на каменный пол, направляясь к широкой лестнице, что вела вниз. Оттуда доносился разговор, и сердце юноши забилось быстрее — возможно, он не единственный человек в этом мрачном, прекрасном замке.</p>
-        <p>---</p>
+        <p class="scene-divider">---</p>
         <p>Граф стоял у камина, где лениво потрескивало пламя, обращаясь к фигуре в темном платье. Женщина была окутана траурным облачением, словно сама печаль обрела плоть. Серые вуали скрывали ее лицо, а руки, тонкие и бледные, сжимали небольшой узелок.</p>
         <p><span class="arietti">— Доброго вам дня, жильцы этой крепости, — произнесла гостья, и голос ее звучал тихо, словно шелест сухих листьев. — Я пришла за тем, кого, как мне шепчут, зовут графом.</span></p>
         <p>Граф слегка склонил голову в приветственном поклоне. В его движениях чувствовалась та же древняя, неспешная грация, что и вчера.</p>
@@ -434,7 +797,7 @@
         <p>Ванда вздохнула, и лицо ее стало серьезным. Она взяла Натаниэля под руку, ведя его вниз по лестнице, и заговорила тихо, чтобы их не услышали.</p>
         <p><span class="vanda">— Что ж, я вижу, граф не поговорил с тобой достаточно. Запомни, Натаниэль: эта крепость словно живая. Она притягивает всех, чьи души не обрели покоя. Их задача — иметь достаточно воли и силы, чтобы прийти в поместье. А наша — дать им то, чего они хотят: покой и возможность закончить то, что держало их в этом мире. Не бойся. Возможно, ты узнаешь о жизни больше, чем когда-либо предполагал.</span></p>
         <p>Натаниэль кивнул, чувствуя, как внутри него зарождается странное, почти священное чувство. Они вместе спустились в зал, где граф уже усаживал гостью в кресло.</p>
-        <p>---</p>
+        <p class="scene-divider">---</p>
         <p><span class="arietti">— Итак, значит, вы — граф, — произнесла мадам Ариэтти, и в голосе ее слышалась трепетная надежда. — Вы — проводник душ, как я выяснила?</span></p>
         <p><span class="graf">— Так и есть, — ответил граф, и голос его был гладок и ласков, как бархат. — Я рад, что вы нашли в себе силу прийти сюда. Понимаете, не всем так просто прийти и закончить свое дело. Душа — она бесценна, но мы, не осознавая того, можем сломать ее еще при жизни, приковать к себе цепи тяжести, что не дают расправить крылья и обрести покой там, за гранью.</span></p>
         <p><span class="vanda">— Доброго дня, мадам, — сказала Ванда, приближаясь. — Мы рады видеть гостей в нашем доме.</span></p>
@@ -464,7 +827,7 @@
         <p><span class="nathaniel">— Конечно, — сказал он, и голос его прозвучал увереннее, чем он ожидал. — Прошу, держитесь за меня. Мы поможем вам. Я верю, что мы сможем вместе пройти этот путь.</span></p>
         <p><span class="graf">— Удачи вам, ребята, — произнес граф, и голос его стал серьезным. — Но запомните: как только вы дадите клятву нашей гостье, начнется обратное время. Это время — чтобы исполнить все прихоти и закончить долг нашей гостьи. Если вы не успеете вовремя, исход будет весьма печальным.</span></p>
         <p>Ванда и Натаниэль переглянулись, но в их глазах не было страха — лишь решимость.</p>
-        <p>---</p>
+        <p class="scene-divider">---</p>
         <p>Они двинулись по бесконечным коридорам поместья, ведя мадам Ариэтти за собой. Свечи в канделябрах вспыхивали и гасли, провожая их, а тени танцевали на стенах, словно приветствуя скорбящую душу. Вскоре их встретил Кольт, которого граф, видимо, уже успел предупредить. Он стоял в проеме высокой двери, опираясь на свою изящную трость, и птичьи его глаза внимательно разглядывали гостью.</p>
         <p><span class="colt">— Добро пожаловать, мадам, — произнес он, и голос его был сухим, как шелест страниц старых книг. — Меня зовут Кольт, и я буду на сегодня вашим личным композитором картины вашего покойного мужа.</span></p>
         <p><span class="arietti">— Весьма рада знакомству, мсье, — ответила мадам Ариэтти, но в голосе ее слышалось замешательство. — Но что мы тут стоим?</span></p>
@@ -492,7 +855,7 @@
         <p>И они принялись за работу. Натаниэль изучал эскизы, разбросанные по столу, и заметил, что господин Вильям увлекался ботаникой. Почти все рисунки изображали семена, ростки, сложные переплетения корней и листьев. Особенно часто встречались алоэ и хризантема. Но среди этих работ были видны небольшие каракули — наброски лиц, фигур, а иногда просто быстрые, почти бессознательные штрихи.</p>
         <p><span class="nathaniel">— Видимо, он сильно любил рисовать, — вслух подумал Натаниэль, разглядывая каракули.</span></p>
         <p>И вдруг его осенило. В этих небрежных, почти детских набросках он увидел ключ к истинному образу господина Вильяма. Он взял чистый лист и начал рисовать, стараясь передать не точную копию, а то, что скрывалось за линиями — душу.</p>
-        <p>---</p>
+        <p class="scene-divider">---</p>
         <p>Прошло несколько часов. Время в крепости текло иначе, но Натаниэль чувствовал его неумолимый бег. Он рисовал и рисовал, стараясь уловить улыбку, которую так часто видел в каракулях Вильяма — легкую, чуть асимметричную, с виднеющимся клыком с левой стороны. Эта улыбка казалась ему знакомой, почти человеческой, словно сам Вильям стоял рядом и улыбался ему из прошлого.</p>
         <p>Кольт тем временем работал над большим холстом, используя посмертную маску и эскизы, чтобы создать идеальный портрет. Его длинные пальцы двигались быстро и уверенно, нанося мазок за мазком.</p>
         <p>В саду Ванда и мадам Ариэтти медленно прогуливались между цветущих растений. Сад был необыкновенным — он словно оживал, подстраиваясь под горечь гостьи. Здесь росли все те цветы и травы, которые так любил Вильям и которые он рисовал в своих эскизах.</p>
@@ -502,7 +865,7 @@
         <p><span class="arietti">— Я так его люблю, — прошептала она. — Так люблю...</span></p>
         <p>Ванда взглянула на старые часы, стоявшие в углу сада, и сердце ее сжалось. Стрелки неумолимо двигались.</p>
         <p><span class="vanda">— Пойдемте, мадам, — сказала она, мягко касаясь руки гостьи. — Я уверена, что Кольт и Натаниэль закончили работу над картиной. И я надеюсь, мы сможем затронуть вашу душу.</span></p>
-        <p>---</p>
+        <p class="scene-divider">---</p>
         <p>Они вошли в кабинет, где Кольт уже завершал свой портрет. Натаниэль стоял рядом, держа в руках свой рисунок. Увидев Ванду и мадам, Кольт отступил на шаг и широким жестом указал на холст.</p>
         <p><span class="colt">— Прошу, полюбуйтесь, госпожа, — произнес он.</span></p>
         <p>Мадам Ариэтти медленно опустила руки, прикрывавшие лицо, и устремила взгляд на картину. Но увиденное не принесло ей радости. Она почувствовала ту же пустоту, что преследовала ее всю жизнь. Портрет был безупречен — мастерски исполнен, точен, но в нем не было того огня, той жизни, что она помнила.</p>
@@ -532,7 +895,7 @@
         <p><span class="colt">— Молодчина, Натаниэль, — сказал Кольт, и в его грубом, птичьем голосе звучала неподдельная гордость. — Ты смог! Мы смогли исполнить ее мечту!</span></p>
         <p><span class="vanda">— Ты не только смог нарисовать, — добавила Ванда, прижимая его к себе, — но и дал ей то, что она больше всего хотела увидеть. Я горжусь тобой, Натаниэль.</span></p>
         <p>Они вышли из комнаты, и, когда они оглянулись, кабинет господина Вильяма исчез — осталась лишь пустая, темная комната. Все, что украсило поместье для мадам Ариэтти, теперь упокоилось вместе с ее душой на небесах, где она наконец обняла своего возлюбленного.</p>
-        <p>---</p>
+        <p class="scene-divider">---</p>
         <p>В коридоре Натаниэль шел медленно, чувствуя, как усталость наваливается на него. Сегодняшний день открыл ему мир, о котором он прежде не догадывался. Он понял, как душа может быть пленена горечью и пустотой, как она может томиться десятилетиями, ожидая всего лишь одного — искреннего воспоминания.</p>
         <p>Он поднялся в свою комнату и опустился на кровать, чувствуя, как веки тяжелеют. За окном темнело небо, и первые звезды зажигались над крепостью.</p>
         <p>Первый день его новой роли подошел к концу. Но это было лишь начало. Впереди его ждало еще множество душ, и каждая из них научит его чему-то новому.</p>
@@ -563,7 +926,7 @@
       <h1>Цвета за гранью серого</h1>
       <p class="subtitle">«День второй»</p>
       <div class="ornament">✦ ❦ ✦</div>
-      <div class="music-panel"><button class="music-btn" id="btn-4" onclick="toggleMusic('audio-4', 'btn-4')">♪</button></div>
+      <div class="music-panel"><button type="button" class="music-btn" id="btn-4" onclick="toggleMusic('audio-4', 'btn-4')">♪</button></div>
       <div class="chapter-text">
         <p>Утро встретило крепость необычайной, почти осязаемой мглой. Серая пелена окутала горизонты, растворяя очертания деревьев в молочной дымке, и даже туман, привычный спутник этих мест, казался теперь бледной тенью самого себя. Свет едва пробивался сквозь плотную завесу, и мир за стенами поместья казался забытым, утонувшим в вечных сумерках.</p>
         <p>Натаниэль стоял у высокого окна в своей комнате, глядя, как Кольт и Вольфганг выходят за ворота крепости. В руках они держали старинные фонари на длинных шестах, и их огни, словно маленькие солнца, разгоняли тьму, освещая путь заблудшим душам. Пламя трепетало и металось, отбрасывая золотистые блики на каменные стены, но даже этот свет казался одиноким в бескрайнем море сумрака.</p>
@@ -688,7 +1051,7 @@
       <h1>Язык резнец</h1>
       <p class="subtitle">«День третий»</p>
       <div class="ornament">✦ ❦ ✦</div>
-      <div class="music-panel"><button class="music-btn" id="btn-5" onclick="toggleMusic('audio-5', 'btn-5')">♪</button></div>
+      <div class="music-panel"><button type="button" class="music-btn" id="btn-5" onclick="toggleMusic('audio-5', 'btn-5')">♪</button></div>
       <div class="chapter-text">
         <p>Утро третьего дня встретило крепость серым, пасмурным светом, что с трудом пробивался сквозь тяжелые тучи. Воздух был прохладен и влажен, и казалось, сама природа затаила дыхание в ожидании чего-то важного. Натаниэль сидел в уютной гостиной рядом с Вандой, и их руки ловко переплетали тонкие стебли роз, создавая изящные венки.</p>
         <p><span class="nathaniel">— По-моему, получилось презентабельно, — неуверенно сказал Натаниэль, разглядывая своё творение. Белые и черные розы переплетались в причудливый узор, создавая контрастный, почти мистический рисунок.</span></p>
@@ -726,7 +1089,7 @@
         <p><span class="vanda">— Будет сделано, — ответила Ванда, и её глаза загорелись решимостью.</span></p>
         <p><span class="nathaniel">— 14-й век? — ошарашенно переспросил Натаниэль, когда они с Вольфгангом направились к библиотеке. — Я могу представить лишь принцесс... ну и песню Golden Brown.</span></p>
         <p><span class="wolfgang">— Держи свои песни при себе, — усмехнулся Вольфганг. — Нам нужно серьёзное знание истории. Кольт нам поможет.</span></p>
-        <p>---</p>
+        <p class="scene-divider">---</p>
         <p>Они нашли Кольта в библиотеке. Он сидел за огромным дубовым столом, заваленным книгами, и его птичьи глаза внимательно водили по страницам древних фолиантов. Когда парни вошли, он поднял голову, и клюв его чуть приоткрылся в подобии приветствия.</p>
         <p><span class="colt">— Итак, — начал Кольт, откладывая книгу, — как вы мне пояснили, наш гость — рыцарь. И, как описала Диана по его внешнему виду — доспехам, это 14-й век.</span></p>
         <p><span class="nathaniel">— Надо же, — озадаченно сказал Натаниэль. — А как мы выясним его точное время?</span></p>
@@ -736,7 +1099,7 @@
         <p><span class="colt">— Именно, — кивнул Кольт. — Нам нужно выяснить его личность. Я продолжу изучать летописи. А вы, Натаниэль, можете просмотреть карты и хроники тех земель. Это поможет нам воссоздать обстановку, когда настанет время.</span></p>
         <p><span class="nathaniel">— Хорошо, — ответил Натаниэль, беря в руки тяжёлый фолиант.</span></p>
         <p><span class="wolfgang">— Я пойду проверю, как там Диана и Ванда, — сказал Вольфганг. — И подготовлю место для исповеди.</span></p>
-        <p>---</p>
+        <p class="scene-divider">---</p>
         <p>А тем временем в лаборатории Дианы происходило чудо. Диана терпеливо занималась с рыцарем, используя древнюю книгу и свои уникальные способности, чтобы помочь ему обрести голос. Она показывала ему символы, жесты, и постепенно, с каждым словом, которое она шептала, в глазах рыцаря загорался свет.</p>
         <p><span class="diana">— Сконцентрируйся на звуке, — мягко говорила Диана, держа его руки в своих. — Почувствуй его в груди. Ты должен не просто хотеть говорить — ты должен верить, что можешь.</span></p>
         <p>Прошло немало времени, прежде чем гость впервые за свою жизнь смог произнести слова.</p>
@@ -750,7 +1113,7 @@
         <p>Артур поднял голову, и в его глазах зажглась искра надежды. И он начал говорить. Его голос дрожал, но каждое слово было исполнено такой боли, что даже Диана, видавшая многое, отвернулась, чтобы скрыть навернувшиеся слёзы.</p>
         <p>Ванда же склонилась над пергаментом, и её тонкие руки, все шесть, двигались с невероятной скоростью. Она записывала каждое слово, каждую дрожь в его голосе, каждую паузу, наполненную болью. Она не пропускала ни единой детали, ибо знала, что эта исповедь — его единственный путь к покою.</p>
         <p>Артур говорил, и слёзы текли по его лицу.</p>
-        <p>---</p>
+        <p class="scene-divider">---</p>
         <div class="confession">
           <p>«Я родился в деревне Клиффорд, в семье простых земледельцев. С самого детства я не мог говорить. Родители носили меня по врачам, молились, но небеса были глухи. Я слышал смех других детей, их крики, их песни — но сам оставался в звенящей тишине. Отец считал меня проклятым, мать плакала по ночам, и только младшая сестра, маленькая Элизабет, улыбалась мне и говорила, что слышит мою душу.</p>
           <p>Но однажды в деревню явились люди короля. Они искали сильных воинов для службы в Шотландской кампании. Мой отец, отчаявшись найти мне место в этом мире, предложил меня. Королевские гонцы увидели мою стать и, не слушая о моём недуге, забрали меня в армию. Я стал солдатом — большим, сильным, безгласным.</p>
@@ -759,13 +1122,13 @@
           <p>После войны я стал рыцарем. Меня наградили за верность, мне дали земли и титул. Но каждую ночь я просыпался в холодном поту, слыша в ушах их крики. Я ушёл в монастырь, искал прощения в молитвах, но небеса молчали, как и я. Я прожил семьдесят пять лет в этом аду, и когда я умер, моя душа осталась здесь — в этом сером, бесконечном тумане, где я слышу их голоса, где я вижу их лица.</p>
           <p>Я не прошу прощения, ибо оно недостижимо. Я прошу лишь, чтобы они знали — я помню. Я помню каждое лицо, каждый крик, каждый пепел. И я хочу, чтобы моя история была записана, чтобы никто не повторял моих ошибок. Я был не зверем — я был человеком, который потерял свой голос и вместе с ним свою душу».</p>
         </div>
-        <p>---</p>
+        <p class="scene-divider">---</p>
         <p>Когда Артур закончил, слёзы текли по его лицу. Он рухнул на колени, и его тело сотрясали рыдания. Диана подошла к нему и обняла, чувствуя, как его душа содрогается от боли.</p>
         <p><span class="diana">— Ты был храбр, Артур, — прошептала Диана. — Ты сказал правду. Теперь её никто не сможет отрицать.</span></p>
         <p><span class="vanda">— Мы записали всё, — тихо сказала Ванда, промокая глаза. — Каждое слово. Ваша история будет жить вечно.</span></p>
         <p>Она подняла исписанный пергамент и отложила его в сторону. Артур смотрел на неё с благодарностью, и в его взгляде появилась надежда.</p>
         <p><span class="diana">— Идёмте, — сказала Диана, поднимая рыцаря. — Вольфганг и Натаниэль ждут нас у задних ворот. Они подготовили место для твоей последней битвы.</span></p>
-        <p>---</p>
+        <p class="scene-divider">---</p>
         <p>Когда они вышли из лаборатории и приблизились к воротам, их встретили Вольфганг и Натаниэль. Перед ними расстилалась картина — выжженная деревня, чёрные остовы домов, пепел и дым. В центре поляны было небольшое пространство — круг, нетронутый огнём.</p>
         <p><span class="wolfgang">— Мы подготовили это для тебя, — сказал Вольфганг, открывая ворота. — Шотландское поле. Твоё прошлое, Артур.</span></p>
         <p>Рыцарь шагнул вперёд, и его доспехи звякнули. Он подошёл к центру круга и взял в руки пергамент с записанной исповедью. Его голос дрожал, когда он начал говорить, повторяя свою исповедь снова — для всех, кто слышал, и для тех, кто уже не мог слышать.</p>
@@ -789,7 +1152,7 @@
         <p><span class="wolfgang">— Нет, Натаниэль, — сказал он мягко. — Ты не убил его. Ты лишь исполнил его волю. Ты не убийца. Сам меч принял твоё чистое сердце.</span></p>
         <p>Он гладил юношу по голове, чувствуя, как его тельце дрожит от слёз. Но внезапно Натаниэль обмяк в его руках — сердце юноши не выдержало этого испытания.</p>
         <p>Вольфганг в страхе подхватил его и медленно понёс в комнату.</p>
-        <p>---</p>
+        <p class="scene-divider">---</p>
         <p>День был тяжёлым. Все разошлись по своим комнатам, оставляя за собой лишь тишину.</p>
         <p>Ванда сидела в своей комнате, перечитывая исповедь Артура, и слёзы катились по её щекам. Диана стояла у окна, глядя в серое небо, и молилась о покое для души рыцаря. Вольфганг не отходил от постели Натаниэля, охраняя его сон.</p>
         <p>Артур из Клиффорда, рыцарь, проживший семьдесят пять лет в тишине и тридцать лет после смерти в муках, наконец обрёл покой. Его душа ушла в небеса, оставляя на земле лишь доспехи и меч, ставшие символом его пути.</p>
@@ -824,11 +1187,6 @@
       <h1>Сердце непринятой души</h1>
       <p class="subtitle">«День четвертый»</p>
       <div class="ornament">✦ ❦ ✦</div>
-      <div class="music-panel">
-        <button class="music-btn" id="btn-6-1" onclick="toggleMusic('audio-6-1', 'btn-6-1')">♪</button>
-        <button class="music-btn" id="btn-6-2" onclick="toggleMusic('audio-6-2', 'btn-6-2')">♪</button>
-        <button class="music-btn" id="btn-6-3" onclick="toggleMusic('audio-6-3', 'btn-6-3')">♪</button>
-      </div>
       <div class="chapter-text">
         <p>После тяжелого, выматывающего дня, что оставил в душе Натаниэля глубокий след, юноша искал убежище в том, что всегда приносило ему покой — в музыке. Он создал свою собственную комнату в бесконечных коридорах поместья, и она стала его личным святилищем. Полки ломились от виниловых пластинок, которые он коллекционировал при жизни; на стенах висели постеры любимых групп, а в углу стоял старый проигрыватель, готовый в любой момент ожить мелодиями ушедших эпох.</p>
         <p>Натаниэль сидел в мягком кресле напротив полки, наушники плотно облегали его уши, и музыка лилась в его сознание, заглушая тревожные мысли. Он закрыл глаза, позволяя ритму унести его прочь от реальности, и даже не услышал, как дверь приоткрылась.</p>
@@ -842,13 +1200,13 @@
         <p><span class="nathaniel">— Ох, об этом... — ответил Натаниэль, натянуто улыбнувшись. — Все в порядке. Ты и так достаточно много сделал для меня вчера.</span></p>
         <p>Вольфганг хмыкнул и хлопнул его по плечу.</p>
         <p><span class="wolfgang">— Ты сильнее, чем думаешь, маленькая душа. Пойдём, покажу тебе кое-что.</span></p>
-        <p>---</p>
+        <p class="scene-divider">---</p>
         <p>Они вышли из комнаты и направились к главному входу. Небо за окнами было серым и мрачным; тяжёлые дождевые капли стекали по витражам, оставляя мокрые следы. Вдалеке, у самых ворот крепости, стояла фигура, промокшая до нитки.</p>
         <p><span class="wolfgang">— К нам гость, — сказал Вольфганг, открывая дверь.</span></p>
         <p>На пороге стоял юноша лет двадцати с небольшим. Его одежда — кожаная куртка, потёртые джинсы и высокие ботинки — выдавала в нём человека 80-х, как и его причёска: длинные волосы, слегка растрёпанные, падали на плечи. Он дрожал от холода, но на лице его была виноватая улыбка.</p>
         <p><span class="will">— Не думал, что в этом мире бывают дожди, — сказал он, пытаясь отряхнуть воду с куртки. — Весь промок до ниточки. Извините, если испортил ваш ковёр...</span></p>
         <p><span class="wolfgang">— Не стоит об этом волноваться, — ответил Вольфганг, пропуская его внутрь. — Лучше пройдём в главный зал. Там разожжём камин, и вы сможете просохнуть.</span></p>
-        <p>Гость охотно последовал за ними, оглядываясь по сторонам с любопытством. Натаниэль тем временем разглядывал его с особым интересом — впервые за всё время он видел человека, который был его современником, или, по крайней мере, почти современником. Одежда говорила о том, что он умер не так давно, возможно, в конце прошлого века. Но взгляд его был беспокойным, и Натаниэль заметил, как юноша нервно крутит головой, избегая прямого зрительного контакта.</p>
+        <p>Гость охотно последовал за ними, оглядывая по сторонам с любопытством. Натаниэль тем временем разглядывал его с особым интересом — впервые за всё время он видел человека, который был его современником, или, по крайней мере, почти современником. Одежда говорила о том, что он умер не так давно, возможно, в конце прошлого века. Но взгляд его был беспокойным, и Натаниэль заметил, как юноша нервно крутит головой, избегая прямого зрительного контакта.</p>
         <p>Когда камин разгорелся, наполнив зал теплом и светом, а гость выпил горячего чаю, Вольфганг повернулся к нему.</p>
         <p><span class="wolfgang">— Что ж, не желаете ли рассказать нам о себе? Мы поможем вам освободить кандалы, что держат вашу душу.</span></p>
         <p>Юноша поставил чашку на стол и глубоко вздохнул.</p>
@@ -870,12 +1228,16 @@
         <p><span class="nathaniel">— Д-да, конечно, — ответил он. — Это наш долг. Пойдём, прогуляемся по поместью.</span></p>
         <p>Каролина, наблюдавшая за этой сценой, улыбнулась и тихонько выскользнула из зала.</p>
         <p><span class="carolina">— Думаю, нам стоит позвать всех к такому случаю, — сказала она. — Я позову остальных, а ты пока побудь с ними.</span></p>
-        <p>---</p>
+        <p class="scene-divider">---</p>
         <p>Натаниэль повёл Уилла по коридорам крепости, и через несколько минут они оказались у двери, которую юноша открыл с гордостью. Это была музыкальная комната, полная пластинок и винила. Увидев её, Уилл замер на пороге, не в силах вымолвить ни слова.</p>
         <p><span class="will">— Сколько здесь альбомов... — прошептал он, скользя пальцами по корешкам. — Майкл Джексон, АББА, Queen... — Внезапно он остановился и вытащил одну пластинку с надписью Born This Way. — Ха, Леди Гага. Это что, Мадонна сменила имидж?</span></p>
         <p>Натаниэль засмеялся.</p>
         <p><span class="nathaniel">— Вообще-то, это не Мадонна. Это исполнительница моего времени, и, поверь, она одна из лучших среди звёзд. Думаю, тебе стоит послушать её трек. Он называется Born This Way. Уж поверь, тебе понравится.</span></p>
         <p>Он снял с полки пластинку, поставил на проигрыватель и надел наушники на голову Уилла. И полилась музыка — сильная, уверенная, полная света и надежды:</p>
+        <div class="inline-track-bar">
+          <button type="button" class="music-btn" id="btn-6-1" onclick="toggleMusic('audio-6-1', 'btn-6-1')">♪</button>
+          <div class="inline-track-info">Lady Gaga — «Born This Way»<span>Пластинка I • Включить композицию</span></div>
+        </div>
         <p class="lyrics">«No matter gay, straight, or bi,<br>Lesbian, transgender life,<br>I'm on the right track, baby,<br>I was born to survive.<br>No matter black, white, or beige,<br>Chola or Orient made,<br>I'm on the right track, baby,<br>I was born to be brave.<br>I'm beautiful in my way...»</p>
         <p>Уилл слушал, затаив дыхание. Слёзы навернулись на его глаза, когда он снял наушники.</p>
         <p><span class="will">— Как же сильно сказано об этом, — прошептал он. — И люди в этом не видят ничего постыдного?</span></p>
@@ -889,12 +1251,16 @@
         <p><span class="will">— Знаешь, Нэйт, есть к тебе одна просьба... Это немного неловко такое спрашивать, но я бы хотел устроить вечер танцев. Как в диско-клубах. Я всегда мечтал пригласить кого-то, но так и не поборол страх. Ты не против?</span></p>
         <p>Натаниэль почувствовал, как щёки его заливаются краской, но, видя надежду в глазах Уилла, кивнул.</p>
         <p><span class="nathaniel">— Конечно.</span></p>
-        <p>---</p>
+        <p class="scene-divider">---</p>
         <p>Они поднялись в большой зал, где уже собралась вся семья. Ванда потрудилась на славу: для каждого она подобрала образ в стиле 80-х — яркие костюмы с блестками, широкие плечи, пышные причёски. Даже Вольфганг, который обычно выглядел суровым и угрожающим, был облачён в белую рубашку с закатанными рукавами и кожаные штаны. Каролина сияла в красном платье с пайетками, а Диана, хоть и с явной неохотой, надела изящное серебристое платье. Кольт, как всегда элегантный, был в смокинге, а Ванда сияла в ярком платье с огромными плечами.</p>
         <p><span class="will">— Ого, как вам всем к лицу эти образы! — восхищённо сказал Уилл. — Словно вернулся в своё время! — Он повернулся к Натаниэлю. — Нэйт, можешь поставить музыку? Я не разбираюсь в таких вещах.</span></p>
         <p><span class="nathaniel">— Разумеется, — ответил Натаниэль, подходя к проигрывателю. — Что ты предпочитаешь? Be like a woman, Rock With You или, может быть...</span></p>
         <p><span class="will">— Знаешь, есть одна песня, что сильно затронула меня тогда, — перебил его Уилл. — Поставь Wham.</span></p>
         <p>Натаниэль поставил пластинку, и зал наполнился первыми аккордами Everything She Wants:</p>
+        <div class="inline-track-bar">
+          <button type="button" class="music-btn" id="btn-6-2" onclick="toggleMusic('audio-6-2', 'btn-6-2')">♪</button>
+          <div class="inline-track-info">Wham! — «Everything She Wants»<span>Пластинка II • Включить композицию</span></div>
+        </div>
         <p class="lyrics">«Ah, ha-ha<br>Oh-oh, yeah<br>'Til you work<br>Somebody told me<br>"Boy, everything she wants is everything she sees"<br>I guess I must have loved you<br>Because I said you were the perfect girl for me...»</p>
         <p>Сверху медленно опустился сверкающий диско-шар, и свет заиграл тысячью бликов на стенах и лицах.</p>
         <p><span class="carolina">— Ну что, дружище, — прошептала Каролина, приближаясь к Вольфгангу и обхватывая его за талию, — не будешь ли против стать моим партнёром?</span></p>
@@ -922,7 +1288,7 @@
         <p><span class="diana">— Постой, Натаниэль! Куда ты?</span></p>
         <p><span class="nathaniel">— Прости, Диана, но мне срочно нужно за ним. По-моему, это те самые цепи души.</span></p>
         <p>Натаниэль выбежал из зала и побежал по коридорам.</p>
-        <p>---</p>
+        <p class="scene-divider">---</p>
         <p>Он нашёл Уилла на крыльце поместья. Тот сидел на каменных ступенях, обхватив колени руками, и плечи его вздрагивали от беззвучных рыданий.</p>
         <p><span class="nathaniel">— Уилл, — тихо позвал Натаниэль, подходя ближе.</span></p>
         <p><span class="will">— Ох, Нэйт... — всхлипнул Уилл, вытирая слёзы. — Ты нашёл меня. Прости меня... я... я всего лишь...</span></p>
@@ -962,7 +1328,7 @@
         <p><span class="nathaniel">— Уилл... — Натаниэль сжал его руку, чувствуя, как слёзы подступают к глазам.</span></p>
         <p><span class="will">— Всё в порядке, Нэйт, — улыбнулся Уилл. — Точнее, Натаниэль. Это значит, что меня наконец-то кто-то принял таким, какой я есть. И смог принять меня в своём сердце искренне. — Он положил руку на щёку юноши. — Я лишь надеюсь на удачу для тебя. И чтобы ты смог снова встретиться со своим человеком.</span></p>
         <p>Он медленно поднялся на ноги, и радужные лучи окутывали его всё сильнее, делая прозрачным. И с последней улыбкой его душа обрела покой и поднялась в небо.</p>
-        <p>---</p>
+        <p class="scene-divider">---</p>
         <p>В зале танцы затихли. Диана подошла к окну и посмотрела на небо, где на мгновение вспыхнула радуга.</p>
         <p><span class="diana">— Кажется, наш гость обрёл покой, — сказала она.</span></p>
         <p><span class="vanda">— Натаниэль справился, — радостно ответила Ванда. — Какой же он невероятный юноша!</span></p>
@@ -976,6 +1342,10 @@
         <p>Он ушёл в музыкальную комнату, закрыл за собой дверь и опустился на пол у стены. Его руки дрожали, когда он надевал наушники.</p>
         <p><span class="nathaniel">— Эта песня посвящается тебе, Уилл, — прошептал он, чувствуя, как слёзы текут по щекам. — Да прибудет тебе покой.</span></p>
         <p>И полилась музыка, грустная и пронзительная:</p>
+        <div class="inline-track-bar">
+          <button type="button" class="music-btn" id="btn-6-3" onclick="toggleMusic('audio-6-3', 'btn-6-3')">♪</button>
+          <div class="inline-track-info">Tears for Fears — «Everybody Wants to Rule the World»<span>Пластинка III • Включить композицию</span></div>
+        </div>
         <p class="lyrics">«I can't stand this indecision,<br>Married with a lack of vision,<br>Everybody wants to rule the world...<br>Say that you'll never, never, never, never need it,<br>One headline, why believe it?<br>Everybody wants to rule the world.<br>All for freedom and for pleasure,<br>Nothing ever lasts forever,<br>Everybody wants to rule the world...»</p>
         <p>Натаниэль лежал на полу, закрыв глаза, и слёзы текли по его лицу. Он вспоминал Уилла, его улыбку, его боль, его надежду. И в этой тишине, окутанный музыкой, он позволил себе утонуть в печали. Но в глубине души он знал, что всё, что он сделал, было правильно. Он помог душе обрести покой. И это было важно.</p>
       </div>
@@ -1007,7 +1377,7 @@
       <h1>Красота требует жертв</h1>
       <p class="subtitle">«День пятый»</p>
       <div class="ornament">✦ ❦ ✦</div>
-      <div class="music-panel"><button class="music-btn" id="btn-7" onclick="toggleMusic('audio-7', 'btn-7')">♪</button></div>
+      <div class="music-panel"><button type="button" class="music-btn" id="btn-7" onclick="toggleMusic('audio-7', 'btn-7')">♪</button></div>
       <div class="chapter-text">
         <p>Очередной день настал для нашего юноши Натаниэля — день размышлений и тихой меланхолии. Предыдущие дни не прошли для него даром: каждая душа, каждая история оставляла в его сердце глубокий след, заставляя его задумываться о том, что такое жизнь, смерть и искупление. Он медленно брел по бесконечным коридорам поместья, когда перед ним неожиданно возникла Диана.</p>
         <p><span class="nathaniel">— Диана? — удивился Натаниэль, останавливаясь. — Неожиданно встретить тебя здесь.</span></p>
@@ -1188,7 +1558,7 @@
       <h1>Узы перед Господом</h1>
       <p class="subtitle">«День шестой»</p>
       <div class="ornament">✦ ❦ ✦</div>
-      <div class="music-panel"><button class="music-btn" id="btn-8" onclick="toggleMusic('audio-8', 'btn-8')">♪</button></div>
+      <div class="music-panel"><button type="button" class="music-btn" id="btn-8" onclick="toggleMusic('audio-8', 'btn-8')">♪</button></div>
       <div class="chapter-text">
         <p>С самого утра в поместье царило необычайное оживление. Тени скользили по коридорам быстрее обычного, свечи в канделябрах горели ярче, а воздух, казалось, был наполнен предвкушением чего-то великого. Натаниэль ещё спал, укрывшись тёплым одеялом, когда в его комнату бесшумно вошла Каролина.</p>
         <p><span class="carolina">— Натаниэль, дорогой, просыпайся, — мягко произнесла она, касаясь его плеча. Её голос звучал нежно, но в нём слышалась лёгкая тревога.</span></p>
@@ -1211,7 +1581,7 @@
         <p>Он замолчал, давая словам осесть, затем продолжил, распределяя роли:</p>
         <p><span class="graf">— Кольт и Вольфганг, вы отвечаете за жениха. Ванда и Каролина — за невесту. Диана, позаботься, чтобы Натаниэль был при обеих сторонах этого брака. Быть может, парень познает красоту уз.</span></p>
         <p><span class="diana">— Несомненно, граф, — ответила Диана и, взяв Натаниэля за руку, добавила: — Идём со мной, пока приготовим помещение для брака.</span></p>
-        <p>---</p>
+        <p class="scene-divider">---</p>
         <p>Ребята разошлись по своим делам. Диана и Натаниэль первыми принялись за работу. Они выбрали для церемонии образ католического храма — высокие своды, витражи с изображениями святых, ряды свечей, мерцающих в полумраке. Хотя всё было выдержано в тёмных тонах, в этом была своя красота — скромная и величественная. Алтарь сиял мягким светом, а позади него, за дверями, открывался путь, освещённый сотнями огоньков, словно звёздная дорога.</p>
         <p>Тем временем Ванда и Каролина готовили платье для невесты. Ванда, чьи шесть рук двигались с невероятной ловкостью, создавала наряд, который был простым, но изящным — таким, в котором Анна, возможно, мечтала выйти замуж в юности.</p>
         <p><span class="nathaniel">— Можно войти? — тихо произнёс Натаниэль, постучав в дверь.</span></p>
@@ -1224,7 +1594,7 @@
         <p>Натаниэль подошёл ближе и мягко произнёс:</p>
         <p><span class="nathaniel">— Раз моя задача — понять суть брака, хотелось бы услышать от вас историю. Чтобы сложить картину.</span></p>
         <p>Анна вздохнула и, помедлив, начала свой рассказ.</p>
-        <p>---</p>
+        <p class="scene-divider">---</p>
         <p><span class="guest">— Ох, я не против, — сказала она, и голос её дрогнул. — Быть может, вы познаете урок и не совершите наших ошибок, молодой человек.</span></p>
         <p>Она замолчала, словно собираясь с мыслями, и начала:</p>
         <p><span class="guest">— Наша связь была ещё с незапамятных времён... когда мы были детьми. Австрия, Гальштат, 1655 год. Нам было по семь лет. Я была старше на несколько месяцев, — она улыбнулась сквозь слёзы, — но мы были самой крепкой парой среди всех. Мы верили, что когда-нибудь настанет время и мы создадим союз перед Господом.</span></p>
@@ -1237,7 +1607,7 @@
         <p>Анна замолчала, и в комнате повисла тяжёлая, но светлая тишина.</p>
         <p><span class="nathaniel">— Очень глубокая история, мадам, — мягко сказал Натаниэль. — Но, думаю, нам пора навестить мсье Иоганна.</span></p>
         <p><span class="guest">— Идите, — кивнула Анна. — Встретимся у алтаря.</span></p>
-        <p>---</p>
+        <p class="scene-divider">---</p>
         <p>Натаниэль и Диана направились к комнате жениха. По пути юноша заметил печаль на лице Дианы. Её глаза были устремлены вдаль, а крылья слегка опущены.</p>
         <p><span class="nathaniel">— Вы как? — осторожно спросил он. — Я смотрю, вас тоже глубоко затронула эта история. Быть может, вы тоже не смогли обрести любовь?</span></p>
         <p>Диана вздрогнула и посмотрела на него. В её взгляде мелькнула тень боли, но она быстро взяла себя в руки.</p>
@@ -1250,7 +1620,7 @@
         <p>Натаниэль подошёл к жениху и мягко спросил:</p>
         <p><span class="nathaniel">— Быть может, вы расскажете нам свою историю? Это поможет вам обрести покой.</span></p>
         <p>Иоганн тяжело вздохнул и, опустив взгляд, начал.</p>
-        <p>---</p>
+        <p class="scene-divider">---</p>
         <p><span class="guest">— Мы с Анной родом из Гальштата, Австрия, — сказал он, и голос его звучал глухо. — Я помню нашу первую встречу в 1655 году. Мы тогда ещё не знали, что связаны друг с другом. Но нам помехой стало не время, а жестокость мира. — Он горько усмехнулся. — Мои родители отправили меня к знатному роду Штарембергов. У них была дочь на год старше меня — Мария Элеонора. У них были деньги, но туго стало с репутацией. И мои родители предложили им сумму в обмен на то, что я стану членом их семьи и их почётным зятем.</span></p>
         <p>Он покачал головой.</p>
         <p><span class="guest">— Так я и женился. В 1664 году начался мой личный ад. Мария Элеонора была высокомерна, она презирала меня за простое происхождение и постоянно напоминала, что я взял её ради денег. Её ненависть стала причиной её злоупотребления алкоголем. Она потеряла ребёнка и обвинила во всём меня, — голос Иоганна дрогнул. — Моя душа была опустошена. В 1685 году она скончалась от туберкулёза, оставив меня с пустотой всего нашего брака. А вскоре, в 1688 году, я сам ушёл из этого мира... Так и не найдя смелости отыскать Анну.</span></p>
@@ -1258,7 +1628,7 @@
         <p><span class="guest">— Я боюсь, что она откажется от нашего брака здесь, — прошептал он. — Что она не простит меня за мою слабость.</span></p>
         <p><span class="nathaniel">— Не бойтесь, мсье, — мягко ответил Натаниэль. — Она тоже желала этого. Она готовится связать с вами узы в вечности.</span></p>
         <p>Эти слова словно озарили лицо жениха. В глазах его зажглась надежда.</p>
-        <p>---</p>
+        <p class="scene-divider">---</p>
         <p>Наконец жених и невеста были готовы. Ребята собрались перед массивными дверями храма, и когда они распахнулись, взорам предстала величественная картина. Алтарь сиял тёплым светом, а за ним, сквозь витражи, пробивался лунный свет, окрашивая пространство в серебристые оттенки.</p>
         <p>Граф стоял у алтаря, держа в руках две чаши. Его голос разнёсся по залу, полный торжественности.</p>
         <p><span class="graf">— Подойдите, гости наши, и обретите лики того времени, когда вы мечтали об этом дне. За ваше здоровье.</span></p>
@@ -1280,7 +1650,7 @@
         <p>Молодожёны сделали шаг вперёд, окунаясь в потоки лунного света. Их тела начали сиять всё ярче, и в их взглядах была лишь любовь.</p>
         <p><span class="guest">— Спасибо вам всем, — прошептали они в один голос. — Лишь благодаря вам мы обрели своё долгожданное счастье перед Господом. Мы никогда этого не забудем.</span></p>
         <p>Их души, сияя, поднялись к небу, растворяясь в вечности.</p>
-        <p>---</p>
+        <p class="scene-divider">---</p>
         <p>Торжество окончилось. Ребята разошлись, и каждый ощутил это событие по-своему. Ванда плакала от счастья, вспоминая своё бракосочетание с покойным мужем, и её слёзы были сладкими. Каролина смотрела вслед молодожёнам с лёгкой завистью — она так и не смогла обвенчаться со своим суженым. Вольфганг лишь кивнул с облегчением — всё закончилось хорошо. Кольт чувствовал гордость, что его пение тронуло души гостей.</p>
         <p>И лишь Диана стояла в тени, и в глазах её стояла боль. Этот день напомнил ей о том, что ей не было суждено соединиться с той, кого она любила. Но она не проронила ни слезинки — лишь тихо вздохнула и ушла в темноту.</p>
         <p>А Натаниэль смотрел на опустевший алтарь и чувствовал, как в его душе рождается что-то новое. Он понял, что любовь — это не просто чувство. Это узы, которые сильнее смерти. И что даже в вечности есть место для счастья.</p>
@@ -1299,115 +1669,261 @@
         <p>Восьмая глава — самая светлая в моей работе. Здесь я касаюсь того, что лежит в основе всего бытия: любви, которая сильнее смерти. Но это не просто история о романтике. Это история о выборе, который мы делаем, даже когда мир говорит нам "нет".</p>
         <p>Анна и Иоганн — это не просто влюблённые. Это символы того, как человеческая жестокость, воплощённая в сословных предрассудках и денежных расчётах, уродует самые чистые чувства. Их разлучили не обстоятельства — их разлучила воля людей, которые ставили статус выше счастья. Но смерть, которая обычно воспринимается как конец, в моей истории становится началом. Смерть срывает маски. Смерть стирает границы. Смерть даёт то, что жизнь отняла.</p>
         <p>Когда я писал сцену у алтаря, я думал о том, что истинный брак — это не бумага, не обряд, не золотые кольца. Это согласие двух душ, которые узнали друг друга в вечности. Анна и Иоганн не были женаты при жизни — их браки были фальшивыми, навязанными, построенными на лжи. Но здесь, в пустоте, они наконец смогли сказать друг другу правду. И эта правда оказалась сильнее всех запретов, всех сословий и всех церквей.</p>
-        <p>Молитва графа — это мой ответ на вопрос о том, что такое истинная вера. Земная церковь часто слепа — она видит лишь плоть и серебро, она освящает браки по расчёту и закрывает глаза на страдания. Но Господь, в которого я верю, видит душу. Он не спрашивает, сколько у тебя денег или какое у тебя происхождение. Он спрашивает: «Любишь ли ты?» И если ответ — "да", то этого достаточно. Всё остальное — прах.</p>
-        <p>Я ввожу в эту главу воду, которая возвращает молодость. Это не просто магия. Это символ очищения. Анна и Иоганн прожили свои жизни в чужих браках, чужих телах, чужих масках. Но когда они выпили эту воду, они сняли с себя одежды боли, которые носили десятилетиями. Они снова стали теми, кем были в семнадцать — чистыми, невинными, полными надежды. Это мой способ сказать: никогда не поздно вернуть себя. Даже в смерти.</p>
-        <p>Но в этой главе есть и тень, которую я не мог оставить без внимания. Диана, стоящая в углу с болью в глазах. Её история — это история потерянной любви, которую она не может обрести даже здесь. Она видит счастье других и помнит, что ей оно не было дано. Я не рассказываю её историю в этой главе — я лишь намекаю на неё. Потому что иногда тишина говорит громче слов. Диана — это напоминание, что не все души находят свой покой. Некоторые продолжают ждать. Вечность — это долгий срок, и не все дожидаются своей встречи.</p>
-        <p>В конце, когда Натаниэль говорит графу, что понял: «любовь не умирает», я вкладываю в это важнейшую мысль. Натаниэль постепенно учится быть проводником. Он видит не просто истории — он видит уроки. И этот урок — о том, что даже в самом тёмном мире есть место для света. Что даже после смерти мы можем найти своё счастье. Что ждать — это не слабость. Это акт высшей веры.</p>
-        <p>Я посвящаю эту главу всем, кто ждёт. Кто потерял, но не перестал любить. Кто был разлучён с теми, кого любит, но продолжает верить, что вечность подарит им встречу. Потому что настоящая любовь — это не когда ты держишь кого-то за руку. Настоящая любовь — это когда ты готов ждать вечность, чтобы снова взять эту руку в свою.</p>
+        <p>Молитва графа — это мой ответ на вопрос о том, что такое истинная вера. Земная церковь часто слепа — она видит лишь плоть и серебро, она освящает браки по расчёту и закрывает глаза на страдания. Но Господь, в которого я верю, видит душу. Он не спрашивает о титулах, он не считает монеты. Он смотрит на то, что осталось, когда тело превратилось в прах — на любовь. И эта любовь — единственное, что имеет значение перед престолом Всевышнего.</p>
+        <p>Обратите внимание на реакцию Дианы в конце главы. Она не плачет, но в её глазах — боль. Почему? Потому что даже среди бессмертных есть те, кто носит в себе незаживающие раны. Диана — мудра, она сильна, она видела многое, но и она не смогла соединиться с той, кого любила. Это напоминает нам, что никто не застрахован от боли утраты. Даже те, кто помогает другим обрести покой, сами могут нести в себе тихую скорбь.</p>
+        <p>Но самое важное в этой главе — это преображение Натаниэля. Впервые он видит не просто освобождение от вины или страха. Он видит торжество жизни в смерти. Он понимает, что любовь — это не чувство, которое проходит со временем. Это нить, которая связывает души сквозь века, сквозь страдания, сквозь саму смерть. И когда он говорит графу: "Настоящая любовь — это когда ты готов ждать вечность", — он произносит главную истину этой книги.</p>
+        <p>Акт первый подходит к концу. За эти дни Натаниэль прошёл путь от растерянного юноши до проводника, который видит суть вещей. Он научился слышать, видеть, прощать, принимать и любить. Но его собственный путь ещё не завершён. Впереди — тайна его собственного прошлого. Почему он оказался здесь? Кто ждёт его там, за пределами крепости? И какую цену ему придётся заплатить, когда придёт его час?</p>
+        <p>Эта глава — мой гимн тем, кто любит вопреки. Тем, кто ждёт, даже когда кажется, что надежды нет. Потому что в моей вселенной смерть — это не конец истории. Это лишь начало той главы, где наконец-то можно быть счастливым.</p>
+        <p>А теперь — занавес. Акт первый окончен. Но музыка ещё звучит.</p>
       </div>
-      <div class="nav"><a onclick="goToPage('ch7')">← Глава VII</a><a onclick="goToPage('menu')">Содержание</a><a onclick="openModal()">Глава IX →</a></div>
+      <div class="nav"><a onclick="goToPage('ch7')">← Глава VII</a><a onclick="goToPage('menu')">Содержание</a><a onclick="goToPage('motif')">Лейтмотив →</a></div>
     </div>
   </div>
 
-  <!-- СПЕЦГЛАВА ЛЕЙТМОТИВ -->
+  <!-- СПЕЦГЛАВА: ЛЕЙТМОТИВ -->
   <div class="page" id="page-motif">
     <div class="frame">
       <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
       <p class="chapter-num">— Спецглава —</p>
       <h1>Лейтмотив: Акт I</h1>
+      <p class="subtitle">Музыкальная партитура душ</p>
       <div class="ornament">✦ ❦ ✦</div>
-      <div class="music-panel"><button class="music-btn" id="btn-motif" onclick="toggleMusic('audio-motif', 'btn-motif')">♪</button></div>
+
       <div class="chapter-text">
-        <p><em>Прежде чем душа переступит порог крепости, она должна услышать песню, что зовёт её.</em></p>
-        <p>Эта глава — не продолжение истории. Это <em>ключ</em> к ней. Ибо в моей вселенной музыка — не украшение и не фон. Музыка — это <em>язык</em>, на котором говорят души, лишённые голоса. Это <em>нить</em>, связующая все десять глав в единое полотно, где каждая мелодия становится <em>дверью</em> в ту или иную комнату поместья графа.</p>
-        <p>Я выбрал эти песни не случайно. Каждая из них — это <em>эхо</em> той боли, той надежды и того искупления, что ждут Натаниэля на его пути. Позвольте мне, как автору, провести вас по этому лабиринту звуков и объяснить, <em>почему</em> именно эти мелодии стали голосами моих глав.</p>
-        <p>---</p>
-        <p><strong>Глава первая. Душа — Malice Mizer: «Aegean»</strong><br>Когда Натаниэль очнулся в пустоте, я не мог дать ему слов. Пустота не терпит слов. Она требует <em>звука</em>, который был бы одновременно рождением и смертью. «Aegean» — это гимн <em>утраченного рая</em>, мелодия, что льётся, как вода из разбитого сосуда, и в этой воде отражается и звёздное небо, и бездна. Malice Mizer в этой композиции создают ощущение <em>полёта над бездной</em> — именно так я видел полёт графа и Натаниэля над мёртвым лесом. Это музыка <em>первого вздоха души</em>, которая ещё не знает, жива она или мертва. Она звучит в тот момент, когда тьма дрогнула и явила мир. Это не страх. Это <em>благоговение</em> перед тайной, что только начинает открываться.</p>
-        <p>---</p>
-        <p><strong>Глава вторая. Встреча семьи — Malice Mizer: «Gekka no Yasou Kyo Ku»</strong><br>Семья графа — это не просто существа. Это <em>архетипы</em>, каждый из которых носит свою маску. И «Gekka no Yasou Kyo Ku» — «Безумная ночь под луной» — это музыка <em>карнавала теней</em>, где каждый персонаж выходит на сцену под свой собственный мотив. В этой композиции слышна и грация Дианы, и смертоносная паутина Ванды, и сухой смех Кольта, и рык Вольфганга. Это музыка <em>знакомства с тенями собственной души</em> — момент, когда Натаниэль понимает, что эти монстры не чужие ему. Они — его отражения. И потому мелодия звучит одновременно пугающе и <em>родно</em>.</p>
-        <p>---</p>
-        <p><strong>Глава третья. Тронутая картина — Malice Mizer: «Le Ciel»</strong><br>«Le Ciel» — «Небо». Мадам Ариэтти искала не портрет. Она искала <em>небо</em>, в котором её муж жив. И Натаниэль, сам того не ведая, нарисовал это небо — улыбку с клыком, простую и живую. Эта композиция — <em>реквием по идеалу</em>, который оказался тюрьмой. Она звучит как молитва, обращённая к небу, которое слишком долго было закрыто. Когда маска разбивается и душа Ариэтти возносится, я слышу именно эти ноты — <em>освобождение</em>, которое приходит не через точность, а через <em>узнавание</em>. «Le Ciel» — это музыка <em>прощения себя за то, что слишком долго держал себя в плену</em>.</p>
-        <p>---</p>
-        <p><strong>Глава четвёртая. Цвета за гранью серого — Malice Mizer: «Gardenia»</strong><br>Жизель не видела цветов. И «Gardenia» — это <em>цветок, который распускается в темноте</em>, мелодия, сотканная из оттенков, которые нельзя увидеть, но можно <em>почувствовать</em>. Malice Mizer создают здесь звук, похожий на <em>радугу, проходящую сквозь призму</em> — именно так я представлял момент, когда Жизель впервые увидела краски. Это музыка <em>жертвы родителей</em>, которые отказались от цвета, чтобы дочь не чувствовала себя одинокой. «Gardenia» — это гимн <em>любви, которая не нуждается в зрении, чтобы быть настоящей</em>. И когда сад исчезает вместе с душой Жизель, эта мелодия остаётся — как запах цветка, которого больше нет, но который навсегда остался в памяти.</p>
-        <p>---</p>
-        <p><strong>Глава пятая. Язык резнец — The Stranglers: «Golden Brown»</strong><br>Артур был немым. Но его душа кричала. И «Golden Brown» — это <em>крик, обёрнутый в шёлк</em>. Песня о зависимости, о сладкой ловушке, о том, как ты теряешь себя, но не можешь остановиться. Артур не мог сказать «нет» королю — его немота стала <em>наркотиком</em>, который сделал его идеальным орудием. «Golden Brown» звучит как <em>колыбельная для палача</em> — нежная, тягучая, обволакивающая, но в ней слышна <em>обречённость</em>. Это музыка <em>признания</em>, которое приходит слишком поздно. И когда меч входит в сердце Артура, я слышу именно эти аккорды — <em>освобождение через боль</em>, последнюю каплю искренности, которая смывает пепел.</p>
-        <p>---</p>
-        <p><strong>Глава шестая. Сердце непринятой души — Lady Gaga: «Born This Way», Wham: «Everything She Wants», Tears for Fears: «Everybody Wants to Rule the World»</strong><br>Эта глава — <em>триптих</em>, и каждая часть его звучит в свой момент.</p>
-        <p>«Born This Way» — это <em>гимн Уилла</em>, который он слышит в музыкальной комнате. Это песня <em>принятия себя</em>, которую мир отказался ему дать. Когда Натаниэль надевает наушники на голову Уилла, я хочу, чтобы читатель услышал не просто мелодию, а <em>голос будущего</em>, которое говорит: «Ты не ошибка». Это музыка <em>надежды</em>, которая приходит из 2025 года в 1986-й, чтобы сказать: «Ты был прав. Ты всегда был прав».</p>
-        <p>«Everything She Wants» — это танец. Танец, который должен был стать <em>свободой</em>, но стал <em>триггером</em>. Wham поют о том, как ты отдаёшь всё, но этого недостаточно. Уилл отдал всё — свою любовь, свою жизнь, свою смерть — но мир всё равно отверг его. И когда он танцует с Натаниэлем, эта песня звучит как <em>горькая ирония</em>: он получил то, что хотел, но цена оказалась слишком высокой.</p>
-        <p>«Everybody Wants to Rule the World» — это финал. Натаниэль один в музыкальной комнате, и эта песня звучит как <em>плач по Уиллу</em>. Tears for Fears поют о том, что все хотят управлять миром, но никто не хочет <em>видеть</em> другого. Уилл не хотел управлять. Он хотел только <em>быть</em>. И эта песня — <em>эпитафия</em> ему. Она звучит, когда радуга уже погасла, но её свет остался в душе Натаниэля.</p>
-        <p>---</p>
-        <p><strong>Глава седьмая. Красота требует жертв — In Aisles: «Nero's Day at Disneyland»</strong><br>Это самая <em>жёсткая</em> глава, и музыка должна быть <em>жёсткой</em>. «Nero's Day at Disneyland» — это <em>хаос</em>, обёрнутый в праздник. Это звук <em>ярмарки тщеславия</em>, где за каждым блестящим нарядом стоит <em>кровь</em>. In Aisles создают музыку, которая звучит как <em>извращённая карусель</em> — весёлая, но в ней слышны крики тех, кто стал материалом для этой весёлости. Это музыка <em>подиума как алтаря</em>, где модели идут по подиуму, а под ним — могилы. Саманта Прайсли танцевала под эту музыку, не зная, что танцует на костях. И существо с головой ягнёнка и телом Авеля появляется именно под эти звуки — <em>голос жертв</em>, которые требуют, чтобы их увидели.</p>
-        <p>---</p>
-        <p><strong>Глава восьмая. Узы перед Господом — Malice Mizer: «Mayonaka ni Kawashita Yakusoku»</strong><br>«Обещание, данное в полночь». Это музыка <em>клятвы</em>, которая сильнее смерти. Анна и Иоганн ждали друг друга <em>девять лет</em> после смерти — и их встреча происходит в полночь, когда мир спит, а души бодрствуют. Malice Mizer создают здесь <em>свадебный гимн для призраков</em> — торжественный, но пронзительно печальный, ибо в нём слышна <em>память о потерянных годах</em>. Это музыка <em>венчания в вечности</em>, где нет ни господ, ни слуг, ни золота — только две души, которые наконец <em>узнали</em> друг друга. И когда молодожёны растворяются в лунном свете, эта мелодия остаётся — как <em>эхо обещания</em>, которое никогда не будет нарушено.</p>
-        <p>---</p>
-        <p><strong>И фильм, что стоит за всем этим — «Bridal of Rose»</strong><br>Я не могу говорить об этой главе, не упомянув «Bridal of Rose». Этот фильм — <em>тень</em>, которая лежит на всём моём томе. История о любви, которая побеждает смерть, о женихе и невесте, которых разлучили, но которые находят друг друга в <em>ином мире</em>. Это <em>та же история</em>, что и у Анны с Иоганном, что и у Ариэтти с Вильямом, что и у Жизель с её родителями. «Bridal of Rose» — это <em>архетип</em>, который я разворачиваю в каждой главе. И музыка Malice Mizer, которую я выбрал для этого тома, — это <em>эхо</em> того фильма, его <em>мелодия</em>, которая звучит сквозь века.</p>
-        <p>---</p>
-        <p><strong>Итог: зачем эта глава?</strong><br>Потому что читатель должен <em>услышать</em> эту историю, прежде чем <em>увидеть</em> её. Музыка — это <em>душа</em> моего тома. Каждая песня — это <em>голос</em> той или иной главы, той или иной души. И когда вы будете читать о Натаниэле, о графе, о Вольфганге и Диане, о всех тех, кто переступил порог крепости, — я хочу, чтобы вы слышали эти мелодии. Потому что в моей вселенной <em>тишина — это не отсутствие звука. Это отсутствие памяти</em>. А память — это единственное, что делает нас живыми.</p>
-        <p>И потому эта глава — не просто список песен. Это <em>приглашение</em>. Войдите в крепость. Услышьте её голоса. И, быть может, вы найдёте в них <em>свой собственный лейтмотив</em>.</p>
+
+        <!-- ГЛАВА I -->
+        <div class="motif-entry">
+          <div class="motif-header">
+            <button type="button" class="music-btn" id="btn-m1" onclick="toggleMusic('audio-1', 'btn-m1')">♪</button>
+            <div class="motif-header-text">
+              Глава I: «Душа»
+              <span class="track-meta">Malice Mizer — «Aegean ~Sugisarishi Kaze to Tomoni~»</span>
+            </div>
+          </div>
+          <p>Для первой главы я выбрал композицию, которая звучит как дыхание самой вечности. Это не просто мелодия — это воспоминание о мире, который мы покинули, и о месте, куда мы ещё не пришли. В ней есть та же холодная торжественность, что и в ночном небе над мёртвым лесом, и та же древняя, пронизывающая до костей тоска, которая звучит в голосе графа.</p>
+          <p>Когда Натаниэль очнулся в пустоте, вокруг не было ничего, кроме тишины. Но эта тишина не была пустой — она была наполнена ожиданием. И именно эта музыка — медленная, тягучая, как дым, расползающийся во тьме — передаёт момент перехода. Момент, когда душа отрывается от земли, прорывает пелену серых облаков и впервые видит звёзды так близко, словно до них можно дотянуться рукой.</p>
+          <p>Символично, что эта композиция звучит как воспоминание о прошлом, которого герой не помнит. Как и сама крепость — она кажется ему незнакомой, но в глубине души он чувствует: «Я дома». Эта песня — мост между пустотой и принятием, между страхом перед неизвестным и тихим согласием шагнуть внутрь.</p>
+        </div>
+
+        <!-- ГЛАВА II -->
+        <div class="motif-entry">
+          <div class="motif-header">
+            <button type="button" class="music-btn" id="btn-m2" onclick="toggleMusic('audio-2', 'btn-m2')">♪</button>
+            <div class="motif-header-text">
+              Глава II: «Встреча семьи»
+              <span class="track-meta">Malice Mizer — «Gekka no Yasoukyoku» (Ноктюрн в лунном свете)</span>
+            </div>
+          </div>
+          <p>Вторая глава — это танец теней в бесконечных коридорах крепости. И нет ничего более подходящего для неё, чем ноктюрн, написанный при свете луны. В этой мелодии слышится всё: и рычание Вольфганга, и тихий шелест крыльев Дианы, и коварное обаяние Ванды, и сухой смех Кольта, и дикая грация Каролины.</p>
+          <p>«Ноктюрн в лунном свете» — это история о существах, которые живут в ночи, но не принадлежат тьме. Они — архетипы души, застывшие в вечности, каждый со своей болью и своей красотой. Когда граф призывает их из мрака, они выходят, словно герои старинной пьесы, чтобы окружить Натаниэля и принять его в свой круг.</p>
+          <p>В этой композиции есть странное сочетание трагизма и театральности. Она напоминает нам, что семья — это не всегда кровь. Иногда это те, кто встречает тебя в самом глубоком мраке и говорит: «Теперь ты один из нас». И в этот момент страх отступает, уступая место странному, пугающему, но прекрасному чувству принадлежности.</p>
+        </div>
+
+        <!-- ГЛАВА III -->
+        <div class="motif-entry">
+          <div class="motif-header">
+            <button type="button" class="music-btn" id="btn-m3" onclick="toggleMusic('audio-3', 'btn-m3')">♪</button>
+            <div class="motif-header-text">
+              Глава III: «Тронутая картина»
+              <span class="track-meta">Malice Mizer — «Le Ciel ~Kūhaku no Kanata e~» (Небеса ~За грань пустоты~)</span>
+            </div>
+          </div>
+          <p>Третья глава — о памяти, ставшей тюрьмой, и о любви, которая способна разбить любые оковы. «Le Ciel» — это молитва, обращённая к небу, крик души, застрявшей между прошлым и вечностью. Она звучит как плач мадам Ариэтти, которая двадцать пять лет искала не лицо мужа, а своё право на боль.</p>
+          <p>В этой мелодии есть хрупкость стекла и величие собора. Она сопровождает каждый шаг гостьи по кабинету Вильяма, каждый взгляд на безупречные, но мёртвые портреты. И когда Натаниэль протягивает ей свой неаккуратный рисунок, на котором запечатлена живая улыбка с клыком, эта музыка достигает своей кульминации.</p>
+          <p>Посмертная маска падает и разбивается. Свет поднимается вверх. И эта композиция провожает душу мадам Ариэтти туда, где она наконец может обнять своего возлюбленного. «За грань пустоты» — туда, где больше нет скорби, где есть только встреча, которую она ждала всю жизнь.</p>
+        </div>
+
+        <!-- ГЛАВА IV -->
+        <div class="motif-entry">
+          <div class="motif-header">
+            <button type="button" class="music-btn" id="btn-m4" onclick="toggleMusic('audio-4', 'btn-m4')">♪</button>
+            <div class="motif-header-text">
+              Глава IV: «Цвета за гранью серого»
+              <span class="track-meta">Malice Mizer — «Gardenia»</span>
+            </div>
+          </div>
+          <p>Четвёртая глава — о даре зрения и о жертве, которая остаётся незамеченной. «Gardenia» — это песня о цветке, который распускается в темноте, не требуя света, чтобы быть прекрасным. Она идеально отражает судьбу Жизель, чей мир был выдержан в серо-чёрных тонах, но был наполнен безграничной любовью её родителей.</p>
+          <p>В этой мелодии слышится перелив радуги в призме Ньютона, блеск висмута и маслянистые круги на воде. Она лёгкая, почти невесомая, как снежинки, танцующие в лунном свете, в которые рассыпалась душа гостьи. Но за этой лёгкостью скрывается глубокая драма: понимание того, что её родители отказали себе в красках ради того, чтобы она не чувствовала себя одинокой.</p>
+          <p>«Gardenia» — это напоминание о том, что красота не всегда видна глазами. Иногда она чувствуется сердцем. И когда Жизель обретает способность видеть, эта музыка звучит как гимн благодарности тем, кто создал для неё целый мир из тишины и любви.</p>
+        </div>
+
+        <!-- ГЛАВА V -->
+        <div class="motif-entry">
+          <div class="motif-header">
+            <button type="button" class="music-btn" id="btn-m5" onclick="toggleMusic('audio-5', 'btn-m5')">♪</button>
+            <div class="motif-header-text">
+              Глава V: «Язык резнец»
+              <span class="track-meta">The Stranglers — «Golden Brown»</span>
+            </div>
+          </div>
+          <p>Пятая глава — самая тяжёлая, и выбор музыки для неё может показаться неожиданным. «Golden Brown» — это барокко-вальс с клавесином, который звучит одновременно изысканно и зловеще. В нём есть дух ушедших эпох, дух рыцарских турниров и пыльных фолиантов, но за этим фасадом скрывается горькая правда о зависимости, вине и невозможности убежать от прошлого.</p>
+          <p>Эта мелодия кружит, как пепел над выжженной деревней в Шотландии. Она звучит как молчаливая исповедь сэра Артура из Клиффорда — человека, который был рождён без голоса и стал машиной смерти в руках короля. Клавесин отбивает ритм, похожий на шаги по каменным плитам монастыря, где рыцарь семьдесят пять лет молил о прощении, но слышал лишь тишину.</p>
+          <p>Когда Натаниэль вонзает меч в сердце рыцаря, эта музыка не обрывается — она становится тихим реквиемом по человечности. «Golden Brown» напоминает нам, что за каждой красивой легендой о доблести скрывается кровь, и что истинное искупление требует смелости признать свою тьму.</p>
+        </div>
+
+        <!-- ГЛАВА VI -->
+        <div class="motif-entry">
+          <div class="motif-header">
+            <button type="button" class="music-btn" id="btn-m6-1" onclick="toggleMusic('audio-6-1', 'btn-m6-1')">♪</button>
+            <div class="motif-header-text">
+              Глава VI: «Сердце непринятой души»
+              <span class="track-meta">1. Lady Gaga — «Born This Way»</span>
+            </div>
+          </div>
+          <p>Шестая глава уникальна тем, что в ней звучат сразу три композиции — три голоса, которые рассказывают историю Уилла Стила.</p>
+          <p>Первая — «Born This Way». Это луч света из будущего, который пронзает мрак восьмидесятых. Для Уилла, отвергнутого семьёй и обществом, эта песня становится откровением. Она говорит ему то, чего он никогда не слышал при жизни: «Ты не ошибка. Ты рождён таким, какой есть, и в этом твоя сила». Это гимн принятия, который разрушает первую цепь на его душе.</p>
+
+          <div class="motif-subtrack">
+            <div class="motif-subtrack-head">
+              <button type="button" class="music-btn" id="btn-m6-2" onclick="toggleMusic('audio-6-2', 'btn-m6-2')">♪</button>
+              <div class="motif-subtrack-title">2. Wham! — «Everything She Wants»</div>
+            </div>
+            <p>Вторая — «Everything She Wants». Это пульс его эпохи, ритм диско-клубов, куда он всегда мечтал прийти, но боялся. Под эту музыку вся семья графа танцует в ярких нарядах, возвращая Уиллу украденную юность. Но за весёлым синтезаторным битом скрывается горькая ирония: песня о том, как человек отдаёт себя без остатка, но всё равно оказывается ненужным. Именно в этом танце в Уилл вспыхивают триггеры прошлого, напоминая о боли отвержения.</p>
+          </div>
+
+          <div class="motif-subtrack">
+            <div class="motif-subtrack-head">
+              <button type="button" class="music-btn" id="btn-m6-3" onclick="toggleMusic('audio-6-3', 'btn-m6-3')">♪</button>
+              <div class="motif-subtrack-title">3. Tears for Fears — «Everybody Wants to Rule the World»</div>
+            </div>
+            <p>Третья — «Everybody Wants to Rule the World». Она звучит в финале, когда Уилл уже ушёл, оставив после себя радугу, а Натаниэль сидит один на полу в музыкальной комнате. Эта песня — о мире, который пытается управлять нами, диктовать, кого любить и кем быть. Но в её меланхоличной мелодии есть и освобождение: «Ничто не длится вечно» — ни боль, ни страх, ни чужая ненависть. Это прощальный поклон Уиллу, который отдал свою жизнь, чтобы спасти чужую, так и не узнав, что его смерть стала чудом.</p>
+          </div>
+        </div>
+
+        <!-- ГЛАВА VII -->
+        <div class="motif-entry">
+          <div class="motif-header">
+            <button type="button" class="music-btn" id="btn-m7" onclick="toggleMusic('audio-7', 'btn-m7')">♪</button>
+            <div class="motif-header-text">
+              Глава VII: «Красота требует жертв»
+              <span class="track-meta">Malice Mizer — «Aisles» (или мелодия с оттенком мрачного подиума)</span>
+            </div>
+          </div>
+          <p>Седьмая глава — это столкновение роскоши и крови, блеска подиумов и крика невинных жертв. Музыка здесь должна звучать как торжественный, но пугающий марш — как шаги моделей в свете софитов, за которыми прячутся тени.</p>
+          <p>В этой композиции слышится шелест шёлка и норкового меха, звон хрустального бокала с дорогим вином и... холодный лязг кинжала в руках существа с головой ягнёнка. Это музыка паранойи Саманты Прайсли, которая боялась смерти, но не замечала, что сама носит смерть на своих плечах.</p>
+          <p>Когда Саманта разрезает свои наряды, возвращая зверям то, что у них отняли, мелодия меняется. Из высокомерной и холодной она превращается в очищающий плач. Она напоминает нам, что истинная красота не требует крови — она рождается из сострадания и способности увидеть чужую боль.</p>
+        </div>
+
+        <!-- ГЛАВА VIII -->
+        <div class="motif-entry">
+          <div class="motif-header">
+            <button type="button" class="music-btn" id="btn-m8" onclick="toggleMusic('audio-8', 'btn-m8')">♪</button>
+            <div class="motif-header-text">
+              Глава VIII: «Узы перед Господом»
+              <span class="track-meta">Malice Mizer — «Mayonaka ni Kawashita Yakusoku» (Обещание, данное в полночь)</span>
+            </div>
+          </div>
+          <p>Восьмая глава — финал первого акта, и для неё я выбрал композицию, которая звучит как венчание в готическом соборе. Орган, колокола и трагическая, но невероятно светлая мелодия — всё это «Обещание, данное в полночь».</p>
+          <p>Эта песня — об Анне и Иоганне, которых разлучили при жизни, но соединили в смерти. Она звучит в тот миг, когда граф произносит свою молитву у алтаря, срывая с душ земные маски и сословные цепи. В ней слышится клятва, которая сильнее времени, чумы и золота: «Смерть не разлучает любящих».</p>
+          <p>И в то же время эта мелодия — о тихой печали Дианы, стоящей в тени, и о прозрении Натаниэля, который впервые понимает, что настоящая любовь способна ждать вечность. Музыка стихает, как затухающие свечи в храме, оставляя после себя светлую грусть и надежду на то, что за гранью ночи всегда наступает рассвет.</p>
+          <p>Эта песня звучит как эхо — как воспоминание о пути, который уже пройден, и о тайнах, которые ещё впереди. Первый акт окончен. Но пока звучит этот лейтмотив, история продолжается.</p>
+        </div>
+
+        <!-- ИТОГ РАЗДЕЛЬНО -->
+        <div class="motif-outro">
+          <h3>Итог: зачем эта глава?</h3>
+          <p>Потому что читатель должен услышать эту историю, прежде чем увидеть её. Музыка — это душа моего тома. Каждая песня — это голос той или иной главы, той или иной души. И когда вы будете читать о Натаниэле, о графе, о Вольфганге и Диане, о всех тех, кто переступил порог крепости, — я хочу, чтобы вы слышали эти мелодии. Потому что в моей вселенной тишина — это не отсутствие звука. Это отсутствие памяти. А память — это единственное, что делает нас живыми.</p>
+          <p>И потому эта глава — не просто список песен. Это приглашение. Войдите в крепость. Услышьте её голоса. И, быть может, вы найдёте в них свой собственный лейтмотив.</p>
+        </div>
+
       </div>
+
       <div class="ornament">✦ ❦ ✦</div>
-      <div class="nav"><a onclick="goToPage('menu')">← Содержание</a><a onclick="goToPage('ch8')">Глава VIII ←</a></div>
+      <p class="end-mark">— Конец первого акта —</p>
+      <div class="nav"><a onclick="goToPage('ch8')">← Глава VIII</a><a onclick="goToPage('menu')">В содержание</a></div>
     </div>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО "ГЛАВА В РАЗРАБОТКЕ" -->
-  <div class="modal-overlay" id="modal">
+  <!-- МОДАЛЬНОЕ ОКНО -->
+  <div class="modal-overlay" id="music-modal">
     <div class="modal-box">
-      <h2>Глава в разработке</h2>
-      <p>Данная глава еще пишется автором. Но вы можете скрасить ожидание, изучив музыкальные мотивы и детали вселенной в специальной главе-лейтмотиве.</p>
-      <button class="modal-btn" onclick="closeModal()">Закрыть</button>
-      <button class="modal-btn" onclick="goToMotif()" style="background: var(--accent-color); color: #0a0a0f;">Перейти к Лейтмотиву</button>
+      <h2>Музыкальная атмосфера</h2>
+      <p>Для полного погружения в мир готики рекомендуется включить музыкальное сопровождение. Включить?</p>
+      <button type="button" class="modal-btn" onclick="startMusic(true)">Да, погрузиться</button>
+      <button type="button" class="modal-btn" onclick="startMusic(false)">Читать в тишине</button>
     </div>
   </div>
 
-  <!-- ЛОГИКА -->
   <script>
-    // --- НАВИГАЦИЯ ---
-    function goToPage(pageId) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.getElementById('page-' + pageId).classList.add('active');
-      window.scrollTo(0, 0);
-      
-      const controls = document.getElementById('controls-panel');
-      if (pageId === 'menu') {
-        controls.classList.remove('active');
-      } else {
-        controls.classList.add('active');
-      }
-      
-      // Останавливаем музыку при переходе
-      document.querySelectorAll('audio').forEach(a => a.pause());
-      document.querySelectorAll('.music-btn').forEach(b => {
-        b.classList.remove('playing');
-        b.innerText = '♪';
-      });
-    }
-
-    // --- МОДАЛЬНОЕ ОКНО ---
-    function openModal() {
-      document.getElementById('modal').classList.add('active');
-    }
-    function closeModal() {
-      document.getElementById('modal').classList.remove('active');
-    }
-    function goToMotif() {
-      closeModal();
-      goToPage('motif');
-    }
-
-    // --- МУЗЫКА ---
     let currentAudio = null;
     let currentBtn = null;
+    let targetPage = '';
+    let fontSize = 1.2;
+
+    const chapterMusicMap = {
+      'ch1': { audio: 'audio-1', btn: 'btn-1' },
+      'ch2': { audio: 'audio-2', btn: 'btn-2' },
+      'ch3': { audio: 'audio-3', btn: 'btn-3' },
+      'ch4': { audio: 'audio-4', btn: 'btn-4' },
+      'ch5': { audio: 'audio-5', btn: 'btn-5' },
+      'ch6': { audio: 'audio-6-1', btn: 'btn-6-1' },
+      'ch7': { audio: 'audio-7', btn: 'btn-7' },
+      'ch8': { audio: 'audio-8', btn: 'btn-8' }
+    };
+
+    function goToPage(pageId) {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        currentAudio = null;
+      }
+      if (currentBtn) {
+        currentBtn.classList.remove('playing');
+        currentBtn = null;
+      }
+
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const controls = document.getElementById('controls-panel');
+
+      if (pageId === 'menu') {
+        document.getElementById('page-menu').classList.add('active');
+        controls.classList.remove('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      if (pageId === 'motif') {
+        document.getElementById('page-motif').classList.add('active');
+        controls.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      targetPage = pageId;
+      document.getElementById('music-modal').classList.add('active');
+    }
+
+    function startMusic(play) {
+      document.getElementById('music-modal').classList.remove('active');
+      const targetEl = document.getElementById('page-' + targetPage);
+      if (targetEl) targetEl.classList.add('active');
+      document.getElementById('controls-panel').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (play && chapterMusicMap[targetPage]) {
+        const audioEl = document.getElementById(chapterMusicMap[targetPage].audio);
+        const btnEl = document.getElementById(chapterMusicMap[targetPage].btn);
+
+        if (audioEl) {
+          audioEl.volume = 0.45;
+          audioEl.play().catch(e => console.log('Ошибка автозапуска аудио:', e));
+          currentAudio = audioEl;
+        }
+        if (btnEl) {
+          btnEl.classList.add('playing');
+          currentBtn = btnEl;
+        }
+      }
+    }
 
     function toggleMusic(audioId, btnId) {
-      const audio = document.getElementById(audioId);
-      const btn = document.getElementById(btnId);
+      const audioEl = document.getElementById(audioId);
+      const btnEl = document.getElementById(btnId);
+      if (!audioEl || !btnEl) return;
 
-      if (currentAudio === audio && !audio.paused) {
-        audio.pause();
-        btn.classList.remove('playing');
-        btn.innerText = '♪';
+      if (currentAudio === audioEl && !audioEl.paused) {
+        audioEl.pause();
+        btnEl.classList.remove('playing');
         currentAudio = null;
         currentBtn = null;
         return;
@@ -1415,39 +1931,39 @@
 
       if (currentAudio) {
         currentAudio.pause();
-        if(currentBtn) {
-          currentBtn.classList.remove('playing');
-          currentBtn.innerText = '♪';
-        }
+        currentAudio.currentTime = 0;
+      }
+      if (currentBtn) {
+        currentBtn.classList.remove('playing');
       }
 
-      audio.play();
-      audio.loop = true;
-      btn.classList.add('playing');
-      btn.innerText = '❚';
-      currentAudio = audio;
-      currentBtn = btn;
+      audioEl.volume = 0.45;
+      audioEl.play().catch(e => console.log('Ошибка воспроизведения:', e));
+      btnEl.classList.add('playing');
+      currentAudio = audioEl;
+      currentBtn = btnEl;
     }
 
-    // --- ЧТЕНИЕ ---
-    let currentFontSize = 1.15;
-    let isLight = false;
-    let isLandscape = false;
+    function changeFontSize(delta) {
+      fontSize = Math.round((fontSize + delta * 0.1) * 10) / 10;
+      if (fontSize < 0.8) fontSize = 0.8;
+      if (fontSize > 2.2) fontSize = 2.2;
+      document.documentElement.style.setProperty('--font-size', fontSize + 'rem');
+    }
 
-    function changeFontSize(step) {
-      currentFontSize += step * 0.1;
-      if (currentFontSize < 0.9) currentFontSize = 0.9;
-      if (currentFontSize > 2.0) currentFontSize = 2.0;
-      document.documentElement.style.setProperty('--font-size', currentFontSize + 'em');
+    function toggleDialogueColors() {
+      const isOff = document.body.classList.toggle('no-dialogue-colors');
+      const btn = document.getElementById('btn-colors');
+      if (btn) {
+        btn.classList.toggle('btn-active', !isOff);
+      }
     }
 
     function toggleFormat() {
-      isLandscape = !isLandscape;
       document.body.classList.toggle('landscape-mode');
     }
 
     function toggleTheme() {
-      isLight = !isLight;
       document.body.classList.toggle('light-mode');
     }
   </script>
